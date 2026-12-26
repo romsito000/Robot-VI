@@ -47,12 +47,12 @@ Versions utilisées par l'auteur : VODKA, ViceHook 0.29.2, VISE 0.9.7, VI Emotes
 | **G** en vol, un avion devant soi | R3 + R1 | le robot y vole tout seul et s'accroche à son dos (le toucher en vol suffit aussi) ; Espace / A : sauter ; Maj / R1 : sauter et le faire exploser |
 | **N** | R3 + croix haut | vue casque |
 | **J** | R3 + L1 | lumière des lasers : normale, puissante ou douce (douce : rayon plus fin) |
-| **Ctrl + P**, à pied, à l'arrêt | R3 + L3 | la scène du garage : 22 secondes de cinéma ; bouger ou refaire la touche l'arrête |
+| **Ctrl + P**, à pied, à l'arrêt | R3 + L3 | la scène du garage : 22 secondes de cinéma avec le son ; bouger ou refaire la touche l'arrête |
 | **F** / **M**, en vol | R3 + Y / R3 + X | forme des flammes / volume des sons |
 
 **Changer les touches du clavier :** ouvrez `scripts/lib/voltage_touches.luau` (dans le dossier de votre build) avec le Bloc-notes, changez la lettre et enregistrez. Vos touches sont gardées quand vous mettez le mod à jour.
 
-**Vos propres sons (facultatif) :** mettez vos fichiers `.wav` dans `scripts/voltage_sons/perso`, dans le dossier du jeu : `garage` (la scène du garage, livrée sans son), `armure`, `tir1` à `tir3`, `missile1` à `missile3`, `coeur_charge`, `coeur`, `turbo`, `souffle`, `retro`, `pose`, `impact`, `pas1` à `pas4` (les pas), `jambe1` à `jambe3` (le moteur des jambes). Ils passent avant ceux du mod.
+**Vos propres sons (facultatif) :** mettez vos fichiers `.wav` dans `scripts/voltage_sons/perso`, dans le dossier du jeu : `garage` (la scène du garage), `armure`, `tir1` à `tir3`, `missile1` à `missile3`, `coeur_charge`, `coeur`, `turbo`, `souffle`, `retro`, `pose`, `impact`, `pas1` à `pas4` (les pas), `jambe1` à `jambe3` (le moteur des jambes). Ils passent avant ceux du mod.
 
 Les sauvegardes du jeu se font toutes seules, sans vous sortir du robot : au sol, dès qu'il s'arrête. **Pour une mission, redevenez votre personnage avec Suppr.**
 **Avant de sauvegarder à la main dans le menu pause, appuyez sur Suppr** pour redevenir votre personnage.
@@ -80,7 +80,7 @@ The game's saves happen by themselves once the robot stands still on the ground;
 - Personnage dans le jeu / character loading: a modified build of [VicePeds 1.0.6](https://github.com/FrosttysBots/VicePeds) (MIT). Changes: `sources/`.
 - [ViceHook](https://github.com/0x000NULL/vicehook) (MIT), [MinHook](https://github.com/TsudaKageyu/minhook). Licences: `licences/`.
 - Modèle 3D / 3D model: ["Iron Man"](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65) by [Grant Riley](https://sketchfab.com/grandriley), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modifié / changed: squelette, conversion pour le jeu, textures recalculées en 4K, peinture métallisée (rigged, converted, textures re-baked in 4K, metallic paint).
-- Bruit de marche / walking sound: fourni par l'auteur du mod / supplied by the mod's author.
+- Bruit de marche et son de la scène du garage / walking sound and garage scene sound: fournis par l'auteur du mod / supplied by the mod's author.
 - Autres sons / other sounds: made for this mod, some from CC0 recordings: servomotors by [BigSoundBank](https://bigsoundbank.com/servomotor-1-45-1-s2907.html), [metal footsteps](https://opengameart.org/content/metal-footsteps-on-concrete) and [mech stomp](https://opengameart.org/content/mech-stomp-step-sound) from OpenGameArt.
 
 **Gratuit, interdit à la vente / Free, not for sale.**
