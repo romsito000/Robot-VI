@@ -1,0 +1,556 @@
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/main.cpp source-modifiee/plugin/src/main.cpp
+--- plugin/src/main.cpp
++++ plugin/src/main.cpp
+@@ -34,6 +34,7 @@
+ #include "lead.h"
+ #include "places.h"
+ #include "saves.h"
++#include "quick.h"
+ #include "util.h"
+ #include "welcome.h"
+ 
+@@ -1031,7 +1032,7 @@
+ void onKey(DWORD key, WORD, BYTE, BOOL, BOOL, BOOL wasDownBefore, BOOL isUpNow) {
+     if (key < 256) {
+         if (isUpNow) g_held[key] = false;
+-        else if (!g_stack.empty() || key == bound(kBindMenu)) g_held[key] = true;
++        else if (!g_stack.empty() || key == bound(kBindMenu) || quick::isKey(key)) g_held[key] = true;
+     }
+     if (isUpNow) return;
+     // Repeats move the selection (held arrow keys); other keys only on the first press.
+@@ -1053,7 +1054,15 @@
+         g_capture = -1;
+         return;
+     }
+-    if (g_stack.empty()) return;
++    if (g_stack.empty()) {
++        if (quick::isKey(key) && !repeat) {
++            preview::pause();  // as for the menu's own swaps
++            quick::toggle();
++            preview::resume();
++            g_dropQueued = true;
++        }
++        return;
++    }
+     // The search: letters type into it, from any page; Backspace takes one off, Esc empties it, then goes back.
+     const bool inSearch = g_stack.back() == g_searchPage;
+     const auto searchChanged = [] {
+@@ -1662,6 +1671,7 @@
+     g_keyCount = 0;  // keys pressed before the pages existed
+     swap::recall();
+     lead::install();
++    quick::init(g_iniPath, g_characters);
+     for (;;) {
+         g_searching = !g_stack.empty() && g_stack.back() == g_searchPage;
+         mouse::want(!g_stack.empty() && g_mouseOn);
+@@ -1711,6 +1721,7 @@
+         lead::tick(swap::isChanged());
+         places::tick(!g_stack.empty());
+         saves::tick();  // the game's saves wait while you are another character
++        quick::tick(!g_stack.empty());
+         {   // how the Jason / Lucia build is going (places.py's status line), as a notification when it changes
+             static ULONGLONG lastRead = 0;
+             static std::string lastStatus;
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/quick.cpp source-modifiee/plugin/src/quick.cpp
+--- plugin/src/quick.cpp
++++ plugin/src/quick.cpp
+@@ -0,0 +1,272 @@
++// Local addition, not part of VicePeds (see quick.h).
++#include "quick.h"
++
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++
++#include "natives.h"
++#include "saves.h"
++#include "swap.h"
++#include "util.h"
++
++namespace quick {
++namespace {
++
++constexpr ULONGLONG kSettle = 3000;  // at least this long as yourself for a save
++constexpr ULONGLONG kQuiet = 1000;   // and this long with no save being written
++constexpr ULONGLONG kRetry = 5000;
++constexpr int kTries = 5;
++constexpr ULONGLONG kStill = 1200;     // standing about this long: a good moment to save out of sight
++constexpr ULONGLONG kWritten = 250;    // out of sight until this long after the save was written
++constexpr ULONGLONG kNoWrite = 1500;   // or until then when no writing was seen
++constexpr ULONGLONG kWrittenAll = 900;  // the game's other saves come two or three at once: longer, so that all are written
++constexpr ULONGLONG kNoWriteAll = 3000;
++constexpr ULONGLONG kLongest = 12000;  // the longest out of sight (ViceHook gives a save up after 10 s)
++constexpr ULONGLONG kWatch = 20000;    // this long after going back: do they still walk by themselves
++constexpr ULONGLONG kFirst = 3000;     // at first they have no way on of yours: seen sooner
++constexpr ULONGLONG kAloneFirst = 400;
++constexpr ULONGLONG kAlone = 900;      // walking this long with no key or stick held, or not where you push
++constexpr ULONGLONG kLook = 150;       // where they walk is read this often
++constexpr ULONGLONG kUsed = 4000;      // after a button (a door, a car) the game may walk them there
++constexpr int kCalms = 5;
++constexpr ULONGLONG kAskedMost = 15000;  // the key pressed while the game saves: done after it, if this soon
++constexpr uint32_t kScriptedCamera = 0x019286A9;  // DEFAULT_SCRIPTED_CAMERA
++constexpr const wchar_t* kCameraVar = L"CHARACTERSWAP_QUICK_CAMERA";
++
++DWORD g_key = 0;
++custom::Loaded g_who{};
++bool g_found = false;
++ULONGLONG g_every = 60000;  // an autosave waits until this long after the last one
++ULONGLONG g_storyWait = 20000;  // another save waits for a stop at most this long, on the ground
++ULONGLONG g_storyAt = 0, g_storySeen = 0;  // it waits on the ground since, and was last seen waiting
++bool g_story = false;                      // the save being made is more than the autosave
++ULONGLONG g_since = 0;       // when you became them, or came back from the last save
++
++bool g_were = false;     // you were them last frame
++bool g_pending = false;  // to be them again once the save is made
++ULONGLONG g_wentAt = 0, g_quietAt = 0, g_triedAt = 0;
++uint64_t g_own = 0;  // who you went back to: someone else since then ends it
++int g_tries = 0;
++
++ULONGLONG g_movedAt = 0;                         // when they last moved or fought
++ULONGLONG g_lentAt = 0, g_busyAt = 0;            // the save out of sight: since when, and when last seen written
++ULONGLONG g_backAt = 0, g_steeredAt = 0;         // the way back by the key, and when a key or stick last moved you
++int g_calms = 0;
++ULONGLONG g_lookAt = 0, g_usedAt = 0;            // when their place was last read, and a button last used
++Vector3 g_lookFrom{};
++ULONGLONG g_askedAt = 0, g_askedQuiet = 0;       // the key was pressed while the game was saving, and since when it is quiet
++bool g_askedBack = false;                        // to be yourself again, else to be them
++int g_camera = -1;                               // holds the view meanwhile
++
++bool areThem() { return g_found && swap::isChanged() && swap::currentModelKey() == g_who.key; }
++
++// Going back in the air would drop the own character from there.
++bool onGround(Ped me) {
++    return !ENTITY::IS_ENTITY_IN_AIR(me) && !PED::IS_PED_FALLING(me) && !PED::IS_PED_RAGDOLL(me) &&
++           ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND(me, FALSE) < 2.5f;
++}
++
++void dropCamera(int camera, int easeMs) {
++    CAM::RENDER_SCRIPT_CAMS(FALSE, easeMs > 0, easeMs, TRUE, FALSE, 0);
++    if (CAM::DOES_CAM_EXIST(camera)) CAM::DESTROY_CAM(camera, FALSE);
++    SetEnvironmentVariableW(kCameraVar, nullptr);
++}
++
++bool lend() {
++    if (!areThem()) return false;
++    if (CAM::IS_GAMEPLAY_CAM_RENDERING()) {
++        const Vector3 at = CAM::GET_FINAL_RENDERED_CAM_COORD(), rot = CAM::GET_FINAL_RENDERED_CAM_ROT(2);
++        g_camera = CAM::CREATE_CAMERA_WITH_PARAMS(kScriptedCamera, at, rot, CAM::GET_FINAL_RENDERED_CAM_FOV(), TRUE, 2);
++        if (g_camera >= 0 && CAM::DOES_CAM_EXIST(g_camera)) {
++            SetEnvironmentVariableW(kCameraVar, std::to_wstring(g_camera).c_str());
++            CAM::RENDER_SCRIPT_CAMS(TRUE, FALSE, 0, TRUE, FALSE, 0);
++        } else {
++            g_camera = -1;
++        }
++    }
++    const bool lent = swap::lend();
++    if (!lent && g_camera >= 0) dropCamera(g_camera, 0), g_camera = -1;
++    if (lent) g_lentAt = GetTickCount64(), g_busyAt = 0, g_storyAt = 0;
++    return lent;
++}
++
++// While the save is made out of sight. True as long as it lasts.
++bool saving(ULONGLONG now) {
++    if (!swap::lent()) return false;
++    if (saves::busy()) g_busyAt = now;
++    const bool done = g_busyAt ? now - g_busyAt >= (g_story ? kWrittenAll : kWritten) : now - g_lentAt >= (g_story ? kNoWriteAll : kNoWrite);
++    if (!done && now - g_lentAt < kLongest) return true;
++    g_were = swap::takeBack();
++    g_since = g_movedAt = now;
++    if (g_camera >= 0) dropCamera(g_camera, 350), g_camera = -1;
++    logLine(g_were ? "VicePeds: quick switch: the game saved, you stayed in sight" : "VicePeds: quick switch: the way back after the save failed: you are your own character");
++    return true;
++}
++
++bool later(bool autosaveOnly) {
++    if (!areThem()) return false;
++    if (!onGround(PLAYER::PLAYER_PED_ID())) return g_storyAt = 0, true;
++    const ULONGLONG now = GetTickCount64();
++    const bool moving = now - g_movedAt < kStill;
++    if (autosaveOnly) return g_story = false, g_storyAt = 0, now - g_since < g_every || moving;
++    if (!g_storyAt || now - g_storySeen > 2000) g_storyAt = now;
++    g_storySeen = now, g_story = true;
++    return moving && now - g_storyAt < g_storyWait;
++}
++
++// Where you push, seen from above (x east, y north); false: nowhere.
++bool pushing(float* x, float* y) {
++    const auto held = [](int k) { return (GetAsyncKeyState(k) & 0x8000) != 0; };
++    float side = 0, on = 0;
++    if (held('W') || held('Z') || held(VK_UP)) on += 1;
++    if (held('S') || held(VK_DOWN)) on -= 1;
++    if (held('A') || held('Q') || held(VK_LEFT)) side -= 1;
++    if (held('D') || held(VK_RIGHT)) side += 1;
++    VhPad pad{};
++    if (getPadState(&pad) && (abs(pad.thumbLX) > 6000 || abs(pad.thumbLY) > 6000)) side = pad.thumbLX / 32767.f, on = pad.thumbLY / 32767.f;
++    const float n = std::sqrt(side * side + on * on);
++    if (n < .1f) return false;
++    const float a = CAM::GET_FINAL_RENDERED_CAM_ROT(2).z * 3.14159265f / 180.f;
++    *x = (side * std::cos(a) - on * std::sin(a)) / n, *y = (side * std::sin(a) + on * std::cos(a)) / n;
++    return true;
++}
++
++// A button that may have the game walk them somewhere (a door, a car, cover).
++bool usedSomething() {
++    for (const int k : {int('E'), int('F'), VK_RETURN, VK_SPACE, int('R')})
++        if (GetAsyncKeyState(k) & 0x8000) return true;
++    VhPad pad{};
++    return getPadState(&pad) && (pad.buttons & 0xF300);  // A, B, X, Y, LB, RB
++}
++
++// Back as yourself: nobody but you may move you.
++void watchBack(ULONGLONG now) {
++    if (!g_backAt) return;
++    const Ped me = PLAYER::PLAYER_PED_ID();
++    if (now - g_backAt > kWatch || swap::isChanged() || !me.valid()) {
++        g_backAt = 0;
++        return;
++    }
++    if (usedSomething()) g_usedAt = now;
++    if (now - g_lookAt < kLook) return;
++    const Vector3 at = ENTITY::GET_ENTITY_COORDS(me, FALSE);
++    const float dx = at.x - g_lookFrom.x, dy = at.y - g_lookFrom.y, far_ = std::sqrt(dx * dx + dy * dy);
++    const bool first = !g_lookAt || now - g_lookAt > 2 * kLook + 200;  // nothing to compare with
++    g_lookAt = now, g_lookFrom = at;
++    float x = 0, y = 0;
++    const bool pushed = pushing(&x, &y);
++    const bool walks = !first && far_ > .05f && ENTITY::GET_ENTITY_SPEED(me) >= .5f;
++    if (!walks || (pushed && (dx * x + dy * y) / far_ > .2f) || (g_usedAt && now - g_usedAt < kUsed) || swap::inVehicle() || ENTITY::IS_ENTITY_DEAD(me) ||
++        !onGround(me) || PED::IS_PED_IN_MELEE_COMBAT(me) || !CAM::IS_SCREEN_FADED_IN()) {
++        g_steeredAt = now;
++        return;
++    }
++    if (now - g_steeredAt < (!pushed && now - g_backAt < kFirst ? kAloneFirst : kAlone) || g_calms >= kCalms) return;
++    g_steeredAt = now, ++g_calms;
++    swap::calm(me);
++    logLine(pushed ? "VicePeds: quick switch: you were walking elsewhere than you push after the way back: stopped"
++                   : "VicePeds: quick switch: you were walking by yourself after the way back: stopped");
++}
++
++bool become() {
++    if (!swap::changeTo(g_who.key, g_who.name.c_str())) return false;
++    g_since = GetTickCount64();
++    g_were = true;
++    return true;
++}
++
++}  // namespace
++
++void init(const std::wstring& ini, const std::vector<custom::Loaded>& characters) {
++    g_key = GetPrivateProfileIntW(L"quick", L"key", 0, ini.c_str());
++    if (!g_key || g_key > 255) {
++        g_key = 0;
++        return;
++    }
++    g_every = 1000ull * GetPrivateProfileIntW(L"quick", L"save_every", 60, ini.c_str());
++    g_storyWait = 1000ull * GetPrivateProfileIntW(L"quick", L"story_wait", 20, ini.c_str());
++    wchar_t wide[128];
++    char name[256] = "";
++    GetPrivateProfileStringW(L"quick", L"character", L"", wide, 128, ini.c_str());
++    WideCharToMultiByte(CP_UTF8, 0, wide, -1, name, sizeof name, nullptr, nullptr);
++    for (const custom::Loaded& c : characters)
++        if (_stricmp(c.name.c_str(), name) == 0) g_who = c, g_found = true;
++    saves::setLater(later);
++    saves::setLend(lend);
++    wchar_t old[16];  // a plugin reload in the middle of a save
++    if (GetEnvironmentVariableW(kCameraVar, old, 16)) dropCamera(_wtoi(old), 0);
++    g_since = GetTickCount64();
++    char line[200];
++    snprintf(line, sizeof line, "VicePeds: quick switch: key %lu, %.80s %s", static_cast<unsigned long>(g_key), name,
++             g_found ? "is loaded" : "is NOT loaded");
++    logLine(line);
++}
++
++bool isKey(DWORD key) { return g_key && key == g_key; }
++
++void toggle() {
++    if (!g_found) return notifyf("The quick switch's character isn't loaded");
++    const ULONGLONG now = GetTickCount64();
++    g_askedAt = 0;
++    if (swap::lent() || (!areThem() && saves::busy())) {  // the game is saving: done as soon as it has
++        g_askedAt = now, g_askedQuiet = 0, g_askedBack = swap::lent();
++        logLine("VicePeds: quick switch: the key while the game saves: it waits");
++        return;
++    }
++    if (areThem()) {
++        if (!onGround(PLAYER::PLAYER_PED_ID())) return notifyf("Land first");
++        if (swap::backToOwn()) g_were = g_pending = false, g_backAt = g_steeredAt = now, g_lookAt = g_usedAt = 0, g_calms = 0;
++        return;
++    }
++    if (become()) g_pending = false;
++}
++
++void tick(bool menuOpen) {
++    if (!g_key || !g_found) return;
++    const ULONGLONG now = GetTickCount64();
++    if (saving(now)) return;
++    if (g_askedAt) {
++        if (saves::busy()) g_askedQuiet = 0;
++        else if (!g_askedQuiet) g_askedQuiet = now;
++        if (now - g_askedAt > kAskedMost || g_askedBack != areThem()) g_askedAt = 0;  // too long ago, or it is so already
++        else if (g_askedQuiet && now - g_askedQuiet >= kWritten) toggle();
++    }
++    watchBack(now);
++    bool autosaveOnly = false;
++    if (saves::wentBack(&autosaveOnly)) {
++        // Out of sight was not possible: they come back once it is written, whichever save it was.
++        g_pending = g_were;
++        g_were = false;
++        g_wentAt = g_quietAt = now, g_triedAt = 0, g_tries = 0;
++        g_own = swap::currentModelKey();
++        return;
++    }
++    const bool them = areThem();
++    if (them && !g_were) g_since = now;  // from the menu
++    if (them) {
++        const Ped me = PLAYER::PLAYER_PED_ID();
++        if (menuOpen || swap::inVehicle() || !onGround(me) || ENTITY::GET_ENTITY_SPEED(me) > .15f || PLAYER::IS_PLAYER_FREE_AIMING(PLAYER::GET_PLAYER_INDEX()) ||
++            PED::IS_PED_SHOOTING(me) || PED::IS_PED_IN_MELEE_COMBAT(me) || !CAM::IS_SCREEN_FADED_IN()) g_movedAt = now;
++    }
++    g_were = them;
++    if (!g_pending) return;
++    if (them || swap::isChanged()) {
++        g_pending = false;
++        return;
++    }
++    if (saves::busy()) g_quietAt = now;
++    if (now - g_wentAt < kSettle || now - g_quietAt < kQuiet || menuOpen) return;
++    if (g_triedAt && now - g_triedAt < kRetry) return;
++    const Ped me = PLAYER::PLAYER_PED_ID();
++    if (!me.valid() || STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS() || !CAM::IS_SCREEN_FADED_IN()) return;
++    if (swap::currentModelKey() != g_own) {  // the other lead, or a mission's own character
++        g_pending = false;
++        return;
++    }
++    if (ENTITY::IS_ENTITY_DEAD(me) || swap::inVehicle() || !onGround(me)) return;
++    g_triedAt = now;
++    if (become() || ++g_tries >= kTries) g_pending = false;
++}
++
++}  // namespace quick
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/quick.h source-modifiee/plugin/src/quick.h
+--- plugin/src/quick.h
++++ plugin/src/quick.h
+@@ -0,0 +1,18 @@
++#pragma once
++// Local addition, not part of VicePeds: one key switches between your own character and one Custom Character, and that
++// character comes back by itself after the game's autosave. VicePeds.ini: [quick] key=36, character=Robot, save_every=60.
++// The game's other saves (0 and 1, asked in free roam too) go the same way: once on the ground, at the first stop or after
++// story_wait seconds, 20 unless set. The save itself is out of sight: the own character is the player for a moment, hidden behind the other one.
++#include <string>
++#include <vector>
++
++#include <windows.h>
++
++#include "custom.h"
++
++namespace quick {
++void init(const std::wstring& ini, const std::vector<custom::Loaded>& characters);
++bool isKey(DWORD key);  // false for every key while [quick] has none
++void toggle();
++void tick(bool menuOpen);  // each frame, right after saves::tick
++}  // namespace quick
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/saves.cpp source-modifiee/plugin/src/saves.cpp
+--- plugin/src/saves.cpp
++++ plugin/src/saves.cpp
+@@ -28,6 +28,9 @@
+ bool g_holding = false;  // this plugin holds the game's saves now
+ ULONGLONG g_triedAt = 0; // when going back was last tried for the saves waiting now
+ bool g_told = false;     // told to get out of the vehicle while they wait
++bool (*g_lend)() = nullptr;
++bool (*g_later)(bool) = nullptr;  // quick switch: whether going back can wait
++bool g_wentBack = false, g_wentBackAuto = false;
+ 
+ void look() {
+     g_looked = true;
+@@ -67,6 +70,17 @@
+            MISC::_GET_STATUS_OF_SAVEGAME_OPERATION(1) == 1;
+ }
+ 
++void setLater(bool (*later)(bool autosaveOnly)) { g_later = later; }
++
++void setLend(bool (*lend)()) { g_lend = lend; }
++
++bool wentBack(bool* autosaveOnly) {
++    const bool went = g_wentBack;
++    *autosaveOnly = g_wentBackAuto;
++    g_wentBack = false;
++    return went;
++}
++
+ void holdNow() {
+     if (!g_looked) look();
+     if (g_hold) hold();
+@@ -76,6 +90,7 @@
+     if (!g_looked) look();
+     if (!g_hold) return;
+     if (!swap::hasOwn()) return release();  // yourself (or a swap that didn't happen): the saves go
++    if (swap::lent()) return release();  // the own character, out of sight: the saves are made now
+     const bool changed = swap::isChanged();
+     if (!changed && PLAYER::PLAYER_PED_ID().valid()) {
+         // The game moved you into a character of its own (a mission's switch, a load). An autosave that waited is
+@@ -100,11 +115,16 @@
+         return;
+     }
+     if (busy()) return;  // not while a save is being written, as the game's own lead switch checks
++    if (g_later && g_later(waiting == kAutosave)) return;
+     const ULONGLONG now = GetTickCount64();
+     if (g_triedAt && now - g_triedAt < kRetryMs) return;
+     g_triedAt = now;
++    if (g_lend && g_lend()) return;  // whichever save it is: made as the own character, out of sight
+     logLine("VicePeds: saves: the game wants to save: going back to your own character for it");
+-    if (swap::backToOwn()) notifyf("The game is saving: you are your own character again");
++    if (swap::backToOwn()) {
++        g_wentBack = true, g_wentBackAuto = waiting == kAutosave;
++        notifyf("The game is saving: you are your own character again");
++    }
+ }
+ 
+ }  // namespace saves
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/saves.h source-modifiee/plugin/src/saves.h
+--- plugin/src/saves.h
++++ plugin/src/saves.h
+@@ -9,6 +9,14 @@
+ 
+ // Every frame, after places::tick.
+ void tick();
++
++// Local addition (quick switch): asked before going back for a save. True: not now, the save keeps waiting.
++// AUTOSAVE_ONLY: nothing but the free-roam autosave waits.
++void setLater(bool (*later)(bool autosaveOnly));
++// Whether tick just went back to the own character for a save (told once). AUTOSAVE_ONLY as above.
++bool wentBack(bool* autosaveOnly);
++// Tried before going back for a save: true when the player is the own character now, out of sight (swap::lend).
++void setLend(bool (*lend)());
+ // Before a swap starts: from now on the game's saves wait (one queued during the swap's frames would read the model).
+ // tick lets them go again if the swap doesn't happen.
+ void holdNow();
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/swap.cpp source-modifiee/plugin/src/swap.cpp
+--- plugin/src/swap.cpp
++++ plugin/src/swap.cpp
+@@ -23,6 +23,7 @@
+ uint64_t g_ownKey, g_modelKey;  // their models: a handle reused for another entity after a save load won't match
+ ULONGLONG g_awaySince = 0;      // when the game was first seen to have the player in another ped (tidy)
+ Vector3 g_parkedAt{};           // where the own character was parked, so tidy can tell whether the game moved it since
++bool g_lent = false;            // see lend
+ bool g_parkedKnown = false;     // (not after a plugin reload until tidy sees the model again)
+ 
+ bool same(Entity a, Entity b) { return a.a == b.a && a.b == b.b; }
+@@ -37,6 +38,7 @@
+     g_ownPed = g_modelPed = Ped{};
+     g_ownKey = g_modelKey = 0;
+     g_parkedKnown = false;
++    g_lent = false;
+ }
+ 
+ // Kept in the process environment, which outlives a plugin reload: the reloaded plugin reads it back so
+@@ -72,6 +74,11 @@
+     ENTITY::SET_ENTITY_INVINCIBLE(p, on);
+ }
+ 
++// Local addition. In view, without showing again what is attached to a ped already in view.
++void show(Ped p) {
++    if (!ENTITY::IS_ENTITY_VISIBLE(p)) ENTITY::SET_ENTITY_VISIBLE(p, TRUE);
++}
++
+ void deletePed(Ped p) {
+     if (ENTITY::DOES_ENTITY_EXIST(p)) ENTITY::DELETE_ENTITY(reinterpret_cast<Any>(&p));
+ }
+@@ -120,6 +127,7 @@
+ 
+ // Reasons not to swap now, shared by changeTo and backToOwn. Notifies and returns true when one applies.
+ bool refuse() {
++    if (g_lent) return notifyf("The game is saving: try again in a moment"), true;
+     if (!available()) return notifyf("This game build has no CHANGE_PLAYER_PED"), true;
+     // Two plugins each keeping their own "own character" would lose it: one swap tool at a time.
+     if (viceMenuChanged()) return notifyf("Go back to your own character in ViceMenu first"), true;
+@@ -133,6 +141,9 @@
+ 
+ }  // namespace
+ 
++// The game gives a ped the player has left something to do of its own (walking off): the player's next one drops that.
++void calm(Ped p) { TASK::CLEAR_PED_TASKS_IMMEDIATELY(p, FALSE, FALSE); }
++
+ bool available() { return nativeExists(kChangePlayerPed) != FALSE; }
+ 
+ void recall() {
+@@ -161,8 +172,55 @@
+ 
+ bool inVehicle() { return myVehicle().valid(); }
+ 
++bool lent() { return g_lent; }
++
++bool lend() {
++    if (g_lent || !isChanged() || !me().valid() || ENTITY::IS_ENTITY_DEAD(me()) || myVehicle().valid()) return false;
++    if (!still(g_ownPed, g_ownKey) || !still(g_modelPed, g_modelKey)) return false;
++    const Vector3 at = ENTITY::GET_ENTITY_COORDS(g_modelPed, FALSE);
++    // The own character stays parked: hidden, not solid, held.
++    ENTITY::SET_ENTITY_COORDS(g_ownPed, at, FALSE, FALSE, FALSE, FALSE, -1.0f);
++    ENTITY::SET_ENTITY_HEADING(g_ownPed, ENTITY::GET_ENTITY_HEADING(g_modelPed));
++    g_parkedAt = at, g_parkedKnown = true;
++    ENTITY::FREEZE_ENTITY_POSITION(g_modelPed, TRUE);
++    ENTITY::SET_ENTITY_INVINCIBLE(g_modelPed, TRUE);
++    g_lent = true;
++    if (switchTo(g_ownPed)) {
++        ENTITY::SET_ENTITY_VISIBLE(g_ownPed, FALSE);  // in case the switch showed one or hid the other
++        show(g_modelPed);
++        return true;
++    }
++    g_lent = false;
++    ENTITY::FREEZE_ENTITY_POSITION(g_modelPed, FALSE);
++    ENTITY::SET_ENTITY_INVINCIBLE(g_modelPed, FALSE);
++    return false;
++}
++
++bool takeBack() {
++    if (!g_lent) return false;
++    const bool there = still(g_modelPed, g_modelKey) && !ENTITY::IS_ENTITY_DEAD(g_modelPed);
++    if (there && same(me(), g_ownPed) && switchTo(g_modelPed)) {
++        g_lent = false;
++        park(g_ownPed, true);
++        calm(g_ownPed);
++        show(g_modelPed);
++        ENTITY::SET_ENTITY_COLLISION(g_modelPed, TRUE, TRUE, FALSE);
++        ENTITY::FREEZE_ENTITY_POSITION(g_modelPed, FALSE);
++        ENTITY::SET_ENTITY_INVINCIBLE(g_modelPed, FALSE);
++        return true;
++    }
++    // Not possible any more: the player goes on as whoever the game has now, in view and free to move.
++    if (still(g_modelPed, g_modelKey) && !same(me(), g_modelPed)) deletePed(g_modelPed);
++    g_lent = false;
++    if (!same(me(), g_ownPed)) return forgetIfReplaced(), false;  // the game moved the player itself meanwhile
++    if (still(g_ownPed, g_ownKey)) park(g_ownPed, false), calm(g_ownPed);
++    clearState();
++    remember();
++    return false;
++}
++
+ void tidy() {
+-    if (!g_ownPed.valid()) return;
++    if (!g_ownPed.valid() || g_lent) return;
+     const Ped now = me();
+     if (same(now, g_modelPed)) {  // still the model: where the own character is parked, once (after a reload too)
+         if (!g_parkedKnown && still(g_ownPed, g_ownKey)) g_parkedAt = ENTITY::GET_ENTITY_COORDS(g_ownPed, FALSE), g_parkedKnown = true;
+@@ -261,6 +319,7 @@
+         markParking(Ped{});
+         return notifyf("The game would not switch you back"), false;
+     }
++    calm(own);
+     deletePed(cur);
+     clearState();
+     remember();
+diff -ruN x_viceped/VicePeds-1.0.6/plugin/src/swap.h source-modifiee/plugin/src/swap.h
+--- plugin/src/swap.h
++++ plugin/src/swap.h
+@@ -29,4 +29,12 @@
+ // TRUE when the game has the change native this plugin relies on.
+ bool available();
+ 
++// Local addition (quick switch). lend: the player is the own character for a moment, hidden where the other one stands,
++// who stays in view; takeBack: the player is the other one again. A save made in between has its lead.
++bool lend();
++bool lent();
++bool takeBack();
++// P drops what the game had it do.
++void calm(Ped p);
++
+ }  // namespace swap

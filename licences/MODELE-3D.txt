@@ -1,0 +1,12 @@
+Modele 3D du robot / 3D model used for the robot
+"Iron Man" by Grant Riley - https://sketchfab.com/grandriley
+Source: https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65
+Licence: Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Modifications / Changes: squelette ajoute, converti pour le jeu, textures recalculees en 4K, peinture metallisee.
+(rigged, converted for the game, textures re-baked in 4K, metallic paint)
+
+Fichier concerne / File: fichiers/jeu/personnage/mods/Custom Characters/Robot.character
+Ce fichier garde la meme licence : pas de vente, pas d'usage commercial, auteur cite.
+This file stays under the same licence: no sale, no commercial use, credit required.

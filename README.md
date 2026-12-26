@@ -1,0 +1,87 @@
+# Robot VI
+
+Jouez en robot dans votre jeu sur PC, avec une seule touche. *(English below.)*
+
+## Installer
+**Avant de commencer**, il vous faut :
+- une **build de votre jeu** (VODKA, Tequila, larp...) ;
+- **[ViceHook](https://github.com/0x000NULL/vicehook/releases)**, obligatoire ;
+- **VISE**, pour les pouvoirs (vol, lasers, missiles) ;
+- **VI Emotes**, pour les animations de vol.
+
+**Ensuite :**
+1. **[Téléchargez Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip)**.
+2. Clic droit sur le zip > **Extraire tout**. Ne lancez rien depuis l'intérieur du zip.
+3. **Fermez le jeu.**
+4. Ouvrez le dossier extrait et double-cliquez sur **Installer.cmd**. Il cherche vos builds tout seul ; s'il y en a plusieurs, il demande laquelle.
+5. Lancez le jeu. À pied, appuyez sur **Suppr (Del)** : vous êtes le robot. Appuyez sur **P** pour activer les pouvoirs, puis sur **H** pour voler.
+
+**Votre build n'est pas trouvée ?** Glissez son dossier (ou son `.exe`) sur **Installer.cmd**.
+
+| Build | État |
+| --- | --- |
+| **VODKA** | testée en jeu |
+| Tequila, vodka-rdna, VODKA Continued, larp (LarpCity, CNF), larp-amd, larp-more-better (LMB), Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS | reconnues par l'installateur, **pas testées en jeu** : le robot peut ne pas marcher |
+| Une autre build | acceptée si ViceHook est dans son dossier `mods` ; pas testée |
+
+Si ça ne marche pas sur votre build, **Desinstaller.cmd** remet tout comme avant.
+
+Versions utilisées par l'auteur : VODKA, ViceHook 0.29.2, VISE 0.9.7, VI Emotes 2.0.1, jeu 1.0.2.1.
+
+## Jouer
+| Clavier-souris | Manette | Effet |
+| --- | --- | --- |
+| **Suppr (Del)** | | devenir le robot, ou redevenir son personnage (à pied, au sol) ; si le jeu sauvegarde, le changement se fait juste après |
+| **P** | R3 + croix droite | activer les pouvoirs (quand vous êtes le robot) |
+| **H** | R3 + croix bas | voler ; à l'atterrissage, une arrivée différente à chaque fois |
+| **Clic droit**, puis **clic gauche** | L2, puis R2 | viser, puis tirer le laser |
+| **Tab** maintenu, puis **1 à 6** | L1 maintenu, puis stick droit | choisir un pouvoir |
+| **C** en visant | L2 + L1 | utiliser le pouvoir choisi |
+| **T** en visant | L2 + R1 | missiles |
+| **Clic gauche**, à pied, sans viser | X / carré | coup de poing surpuissant : la voiture ou les personnes devant soi partent en vol ; plusieurs fois de suite : droite, gauche |
+| **G** | R3 + R1 | attraper une voiture ou une personne devant soi ; encore une fois : poser, lâcher |
+| **Clic gauche**, en portant une voiture | R2 | la lancer |
+| **Espace** / **Ctrl**, en vol | A / B | monter / descendre |
+| **Maj**, en vol | R1 | turbo ; dans un hélico, ou dans un avion en tenant aussi le tir (clic gauche / R2) : on passe à travers et il explose ; très bas : l'eau gicle et les passants sont renversés |
+| **Deux fois à gauche ou à droite**, en vol | deux coups de stick gauche | esquive sur le côté |
+| **G** en vol, un avion devant soi | R3 + R1 | le robot y vole tout seul et s'accroche à son dos (le toucher en vol suffit aussi) ; Espace / A : sauter ; Maj / R1 : sauter et le faire exploser |
+| **N** | R3 + croix haut | vue casque |
+| **J** | R3 + L1 | lumière des lasers : normale, puissante ou douce (douce : rayon plus fin) |
+| **Ctrl + P**, à pied, à l'arrêt | R3 + L3 | la scène du garage : 22 secondes de cinéma ; bouger ou refaire la touche l'arrête |
+| **F** / **M**, en vol | R3 + Y / R3 + X | forme des flammes / volume des sons |
+
+**Changer les touches du clavier :** ouvrez `scripts/lib/voltage_touches.luau` (dans le dossier de votre build) avec le Bloc-notes, changez la lettre et enregistrez. Vos touches sont gardées quand vous mettez le mod à jour.
+
+**Vos propres sons (facultatif) :** mettez vos fichiers `.wav` dans `scripts/voltage_sons/perso`, dans le dossier du jeu : `garage` (la scène du garage, livrée sans son), `armure`, `tir1` à `tir3`, `missile1` à `missile3`, `coeur_charge`, `coeur`, `turbo`, `souffle`, `retro`, `pose`, `impact`, `pas1` à `pas4` (les pas), `jambe1` à `jambe3` (le moteur des jambes). Ils passent avant ceux du mod.
+
+Les sauvegardes du jeu se font toutes seules, sans vous sortir du robot : au sol, dès qu'il s'arrête. **Pour une mission, redevenez votre personnage avec Suppr.**
+**Avant de sauvegarder à la main dans le menu pause, appuyez sur Suppr** pour redevenir votre personnage.
+
+Pour changer la touche Suppr : `key=` dans la partie `[quick]` de `mods\VicePeds.ini`.
+
+## Retirer
+Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est pas trouvée, glissez son dossier dessus). Vos autres mods sont remis comme avant.
+
+---
+
+# English
+Play as the robot in your game on PC, one key away.
+
+**Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); VISE for the powers, VI Emotes for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **Only VODKA has been tested in game**: the other builds (Tequila, vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. Author's versions: VODKA, ViceHook 0.29.2, VISE 0.9.7, VI Emotes 2.0.1, game 1.0.2.1.
+**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): super punch · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane · **left click** / R2: throw the car · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo · **left or right twice** in flight: dodge · **N** / R3 + D-pad up: helmet view · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **F** / R3 + Y: flame style, **M** / R3 + X: volume.
+
+**Change the keyboard keys:** edit `scripts/lib/voltage_touches.luau` in your build's folder and save. Updates keep your keys.
+
+**Your own sounds (optional):** put your `.wav` files in `scripts/voltage_sons/perso` in the game folder, with the names above. They replace the mod's.
+The game's saves happen by themselves once the robot stands still on the ground; you stay the robot. **For a mission, press Del to be your own character.** **Press Del before saving by hand in the pause menu.**
+**Remove:** close the game, run **Desinstaller.cmd**.
+
+## Crédits / Credits
+- Personnage dans le jeu / character loading: a modified build of [VicePeds 1.0.6](https://github.com/FrosttysBots/VicePeds) (MIT). Changes: `sources/`.
+- [ViceHook](https://github.com/0x000NULL/vicehook) (MIT), [MinHook](https://github.com/TsudaKageyu/minhook). Licences: `licences/`.
+- Modèle 3D / 3D model: ["Iron Man"](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65) by [Grant Riley](https://sketchfab.com/grandriley), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modifié / changed: squelette, conversion pour le jeu, textures recalculées en 4K, peinture métallisée (rigged, converted, textures re-baked in 4K, metallic paint).
+- Bruit de marche / walking sound: fourni par l'auteur du mod / supplied by the mod's author.
+- Autres sons / other sounds: made for this mod, some from CC0 recordings: servomotors by [BigSoundBank](https://bigsoundbank.com/servomotor-1-45-1-s2907.html), [metal footsteps](https://opengameart.org/content/metal-footsteps-on-concrete) and [mech stomp](https://opengameart.org/content/mech-stomp-step-sound) from OpenGameArt.
+
+**Gratuit, interdit à la vente / Free, not for sale.**
+Mod de fan, non officiel : sans lien avec Marvel, Disney, Rockstar Games ou Take-Two. / Unofficial fan mod, not affiliated with or endorsed by Marvel, Disney, Rockstar Games or Take-Two.
