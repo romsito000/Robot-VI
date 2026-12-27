@@ -12,7 +12,7 @@ Jouez en robot dans votre jeu sur PC, avec une seule touche. *(English below.)*
 **Ensuite :**
 1. **[Téléchargez Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip)**.
 2. Clic droit sur le zip > **Extraire tout**. Ne lancez rien depuis l'intérieur du zip.
-3. **Fermez le jeu.**
+3. **Fermez le jeu.** Sur Tequila, fermez aussi son launcher.
 4. Ouvrez le dossier extrait et double-cliquez sur **Installer.cmd**. Il cherche vos builds tout seul ; s'il y en a plusieurs, il demande laquelle.
 5. Lancez le jeu. À pied, appuyez sur **Suppr (Del)** : vous êtes le robot. Appuyez sur **P** pour activer les pouvoirs, puis sur **H** pour voler.
 
@@ -21,12 +21,30 @@ Jouez en robot dans votre jeu sur PC, avec une seule touche. *(English below.)*
 | Build | État |
 | --- | --- |
 | **VODKA** | testée en jeu |
-| Tequila, vodka-rdna, VODKA Continued, larp (LarpCity, CNF), larp-amd, larp-more-better (LMB), Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS | reconnues par l'installateur, **pas testées en jeu** : le robot peut ne pas marcher |
+| **Tequila** 0.7.2, moteur **Classic** | testée en jeu ; lisez [la partie Tequila](#tequila) |
+| vodka-rdna, VODKA Continued, larp (LarpCity, CNF), larp-amd, larp-more-better (LMB), Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS | reconnues par l'installateur, **pas testées en jeu** : le robot peut ne pas marcher |
 | Une autre build | acceptée si ViceHook est dans son dossier `mods` ; pas testée |
 
 Si ça ne marche pas sur votre build, **Desinstaller.cmd** remet tout comme avant.
 
-Versions utilisées par l'auteur : VODKA, ViceHook 0.29.2, VISE 0.9.7, VI Emotes 2.0.1, jeu 1.0.2.1.
+Versions utilisées par l'auteur : VODKA avec VISE 0.9.7, Tequila 0.7.2 avec VISE 1.1.0, ViceHook 0.29.2, VI Emotes 2.0.1, jeu 1.0.2.1.
+
+## Tequila
+**Le robot n'apparaît pas (« The game refused Robot »), ou le jeu plante au démarrage ?** Téléchargez la dernière version de Robot-VI.zip et relancez l'installation :
+1. Ouvrez une fois le launcher Tequila, choisissez votre jeu, puis mettez le moteur (Engine) sur **Classic**.
+2. Fermez le jeu **et** le launcher.
+3. Double-cliquez sur **Installer.cmd** et choisissez Tequila. Puis lancez Tequila comme d'habitude.
+
+L'installateur s'occupe du reste :
+- il crée, à côté de votre jeu, un dossier `...-tequila-robot` que Tequila utilise à la place. Ce sont presque tous des liens vers vos fichiers : il paraît énorme mais ne prend que quelques dizaines de Mo. **Votre jeu d'origine n'est pas modifié**, et ce dossier est à garder ;
+- dans la liste des mods, **CustomCharacters est désactivé et xinputuap est activé : c'est normal**, laissez-les comme ça.
+
+Le jeu doit être sur un disque NTFS (le cas habituel sous Windows). Si vous mettez à jour le jeu, ou si vous ajoutez un autre personnage, relancez **Installer.cmd**. **Desinstaller.cmd** retire tout et redonne à Tequila votre dossier d'origine.
+
+<details><summary>Pourquoi ? (pour les curieux)</summary>
+
+Tequila charge les mods après le jeu, sauf quelques noms réservés : `vicerpf_mods.dll` arrive trop tard pour ajouter le robot. Sous le nom `xinputuap.dll`, il arrive à temps, mais Tequila lit aussi `common.rpf` directement dans le dossier du jeu : il cherche alors dans l'archive d'origine des données qui ne sont que dans la nouvelle, et plante (`source range past EOF`, `0x80000003`). Avec un dossier du jeu qui contient déjà les archives refaites, les deux lisent la même chose. `CustomCharacters.dll` est mis de côté, car il prendrait ces archives pour celles d'un autre mod et retirerait le robot.
+</details>
 
 ## Jouer
 | Clavier-souris | Manette | Effet |
@@ -67,7 +85,10 @@ Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est p
 # English
 Play as the robot in your game on PC, one key away.
 
-**Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); [VISE](https://github.com/letilav0/VISE/releases/latest) for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **Only VODKA has been tested in game**: the other builds (Tequila, vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. Author's versions: VODKA, ViceHook 0.29.2, VISE 0.9.7, VI Emotes 2.0.1, game 1.0.2.1.
+**Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); [VISE](https://github.com/letilav0/VISE/releases/latest) for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **VODKA and Tequila 0.7.2 (Classic engine) have been tested in game**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. Author's versions: VODKA with VISE 0.9.7, Tequila 0.7.2 with VISE 1.1.0, ViceHook 0.29.2, VI Emotes 2.0.1, game 1.0.2.1.
+
+**Tequila: robot not showing ("The game refused Robot") or crash at startup?** Get the latest Robot-VI.zip. Open the Tequila launcher once, choose your game and set the engine to **Classic**; close the game **and** the launcher, run **Installer.cmd**, choose Tequila, then start Tequila as usual. The installer creates a `...-tequila-robot` folder next to your game and points Tequila to it. It is made almost entirely of hard links, so it looks huge but only takes a few dozen MB; your original game is not changed. Keep that folder. In the mod list, CustomCharacters off and xinputuap on is normal. The game must be on an NTFS drive. Run **Installer.cmd** again after a game update or after adding another character. **Desinstaller.cmd** undoes everything.
+
 **Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): super punch · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane · **left click** / R2: throw the car · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo · **left or right twice** in flight: dodge · **N** / R3 + D-pad up: helmet view · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **F** / R3 + Y: flame style, **M** / R3 + X: volume.
 
 **Change the keyboard keys:** edit `scripts/lib/voltage_touches.luau` in your build's folder and save. Updates keep your keys.
