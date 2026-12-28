@@ -2,6 +2,17 @@
 
 Jouez en robot dans votre jeu sur PC, avec une seule touche. *(English below.)*
 
+## Nouveautés de la version 1.2
+- **Le combat.** À pied, le robot fonce sur l'ennemi et enchaîne cinq coups : poing propulsé, tir de paume, genou, coup de pied retourné, puis il l'emporte en l'air et l'écrase au sol.
+- **L'affichage du casque.** Vie, énergie et pouvoir choisi dans un réacteur en bas à droite, vitesse et altitude en vol, viseur et cibles, compteur de coups.
+- **Le vol.** Le corps reste droit et penche d'un seul bloc dans les virages, les jambes ne bougent plus toutes seules, les paumes poussent vers l'arrière avec les doigts vers l'extérieur.
+- **La caméra.** Au turbo, elle se rapproche et l'image s'élargit : on sent beaucoup mieux la vitesse.
+- **Les flammes** se voient mieux en plein jour.
+
+**Vous avez déjà le mod ?** Téléchargez le nouveau zip, fermez le jeu et relancez **Installer.cmd** par-dessus. Vos touches sont gardées.
+
+Ces nouveautés ont été jouées sur Tequila (version native). Sur VODKA, elles sont installées mais pas encore testées en jeu.
+
 ## Installer
 **Avant de commencer**, il vous faut :
 - une **build de votre jeu** (VODKA, Tequila, larp...) ;
@@ -60,7 +71,7 @@ Tequila charge les mods après le jeu, sauf quelques noms réservés : `vicerpf_
 | **Tab** maintenu, puis **1 à 6** | L1 maintenu, puis stick droit | choisir un pouvoir |
 | **C** en visant | L2 + L1 | utiliser le pouvoir choisi |
 | **T** en visant | L2 + R1 | missiles |
-| **Clic gauche**, à pied, sans viser | X / carré | coup de poing surpuissant : la voiture ou les personnes devant soi partent en vol ; plusieurs fois de suite : droite, gauche |
+| **Clic gauche**, à pied, sans viser | X / carré | se battre : le robot fonce sur l'ennemi devant soi et le frappe ; appuyez encore à chaque coup pour enchaîner les cinq, jusqu'à l'écrasement. Devant une voiture : un coup de poing surpuissant qui l'envoie en vol |
 | **G** | R3 + R1 | attraper une voiture ou une personne devant soi ; encore une fois : poser, lâcher |
 | **Clic gauche**, en portant une voiture | R2 | la lancer |
 | **Espace** / **Ctrl**, en vol | A / B | monter / descendre |
@@ -89,13 +100,15 @@ Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est p
 # English
 Play as the robot in your game on PC, one key away.
 
+**New in 1.2:** close combat (the robot rushes the enemy and chains five hits, ending with a lift and a ground slam) · helmet-style HUD (health, energy, power, speed, altitude, targets, hit counter) · new flight poses (straight body that banks as one, steady legs, palms pushing backward with the fingers pointing outward) · closer and wider camera at turbo for a real sense of speed · flames easier to see in daylight. **Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again; your keys are kept. These additions were played on Tequila (native version); they are not yet tested in game on VODKA.
+
 **Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); [VISE](https://github.com/letilav0/VISE/releases/latest) for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **VODKA and Tequila 0.7.2 (Classic and experimental native versions) have been tested in game**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. Author's versions: VODKA with VISE 0.9.7, Tequila 0.7.2 with VISE 1.1.0, ViceHook 0.29.2, VI Emotes 2.0.1, game 1.0.2.1.
 
 **Tequila: robot not showing ("The game refused Robot") or crash at startup?** Get the latest Robot-VI.zip. Open the Tequila launcher once, choose your game and leave **Experimental: Native PC renderer** off (Classic, recommended); close the game **and** the launcher, run **Installer.cmd**, choose Tequila, then start Tequila as usual. The installer creates a `...-tequila-robot` folder next to your game and points Tequila to it. It is made almost entirely of hard links, so it looks huge but only takes a few dozen MB; your original game is not changed. Keep that folder. In the mod list, CustomCharacters off and xinputuap on is normal. The game must be on an NTFS drive. Run **Installer.cmd** again after a game update or after adding another character. **Desinstaller.cmd** undoes everything.
 The native version works too with **VISE 1.1.0**, but Windows Defender may block `native\tequila.exe`, which Tequila builds on your PC ([reported to Tequila](https://github.com/recompdev/tequila/issues/117), not caused by this mod). Don't turn your antivirus off for it: stay on Classic until they fix it.
 **Two robots, or your own character next to the robot?** On the native version, VISE can load the robot a second time. Get the latest Robot-VI.zip, close the game and the launcher, and run **Installer.cmd** again. It adds a small file in `packages\robot-vi-une-seule-fois`: keep it. The "declared native file is missing; skipped" line about it in `vise.log` is normal.
 
-**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): super punch · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane · **left click** / R2: throw the car · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo · **left or right twice** in flight: dodge · **N** / R3 + D-pad up: helmet view · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **F** / R3 + Y: flame style, **M** / R3 + X: volume.
+**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): fight (keep pressing to chain the five hits), or punch a car away · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane · **left click** / R2: throw the car · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo · **left or right twice** in flight: dodge · **N** / R3 + D-pad up: helmet view · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **F** / R3 + Y: flame style, **M** / R3 + X: volume.
 
 **Change the keyboard keys:** edit `scripts/lib/voltage_touches.luau` in your build's folder and save. Updates keep your keys.
 
