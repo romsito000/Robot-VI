@@ -48,6 +48,39 @@ Si ça ne marche pas sur votre build, **Desinstaller.cmd** remet tout comme avan
 - **Tequila 0.8.1 (version native)** avec **VISE 1.2.0** et **ViceHook 0.36.0**, le 28 décembre 2026 ;
 - **VODKA** avec VISE 0.9.7 et ViceHook 0.29.2. Les dernières versions de VISE et de ViceHook n'ont pas encore été essayées sur VODKA, ni sur Tequila Classic.
 
+## Installer à la main
+Pour ceux qui ont d'autres mods et veulent choisir où va chaque fichier. **Pas pour Tequila** : là, il faut aussi préparer un dossier du jeu à part, utilisez **Installer.cmd**.
+
+Installez d'abord ViceHook, VISE et VI Emotes, puis fermez le jeu. **Gardez une copie de vos dossiers `mods` et `scripts`.** Ouvrez ensuite `Robot-VI\fichiers\jeu` dans le zip extrait :
+
+| Copiez le contenu de | Dans | Ce que ça ajoute |
+| --- | --- | --- |
+| `personnage\mods` | le dossier `mods` qui contient `ViceHook.dll` | le robot |
+| `pouvoirs\mods` | le dossier `mods` à côté de l'exe de votre build (souvent le même) | les lasers et les effets |
+| `pouvoirs\scripts` | le dossier `scripts` à côté de l'exe | les pouvoirs, l'affichage et les sons |
+| `animations\scripts` | le même dossier `scripts` | les animations de vol, de combat et du garage |
+
+Rien ne va dans `plugins`. Le dossier `tequila` ne sert que pour Tequila.
+
+Ajoutez ensuite ces lignes à la fin de `mods\VicePeds.ini` (créez le fichier s'il n'existe pas ; s'il a déjà une partie `[quick]`, changez-la) :
+```ini
+[quick]
+key=46
+character=Robot
+save_every=60
+```
+
+**Avec d'autres mods :**
+- `VicePeds.asi`, `vicerpf_mods.dll` et `CustomCharacters.dll` peuvent déjà être dans votre dossier `mods`. Le robot a besoin des versions du zip : gardez une copie des vôtres avant de les remplacer.
+- Vos autres personnages dans `mods\Custom Characters` peuvent rester.
+- Un mod qui remplace lui aussi la liste des tenues du jeu peut empêcher le robot de se charger.
+- **Le robot n'apparaît pas ?** Regardez `mods\Custom Characters\loader\log.txt`. S'il dit que le dossier du jeu est introuvable, écrivez le chemin de ce dossier (celui qui contient `common.rpf`) dans un fichier `game.txt`, dans ce même dossier `loader`.
+
+**Retirer à la main** (Desinstaller.cmd ne connaît pas une copie faite à la main) :
+1. Supprimez `mods\Custom Characters\Robot.character`, puis lancez le jeu une fois et fermez-le : le robot sort des archives.
+2. Supprimez le dossier `scripts\voltage_sons` et les fichiers qui commencent par `voltage_` dans `mods\stream\addon`, `scripts`, `scripts\lib` et `scripts\vi_emotes\poses`.
+3. Remettez vos copies des trois fichiers du dossier `mods`, et enlevez les lignes `[quick]`.
+
 ## Tequila
 **Le robot n'apparaît pas (« The game refused Robot »), ou le jeu plante au démarrage ?** Téléchargez la dernière version de Robot-VI.zip et relancez l'installation :
 1. Ouvrez une fois le launcher Tequila et choisissez votre jeu. La version **Classic** est conseillée : laissez **Experimental: Native PC renderer** décoché.
@@ -113,6 +146,39 @@ Play as the robot in your game on PC, one key away.
 **New in 1.2:** close combat (the robot rushes the enemy and chains five hits, ending with a lift and a ground slam) · helmet-style HUD (health, energy, power, speed, altitude, targets, hit counter) · new flight poses (straight body that banks as one, steady legs, palms pushing backward with the fingers pointing outward) · closer and wider camera at turbo for a real sense of speed · flames easier to see in daylight. **Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again; your keys are kept. These additions were played on Tequila (native version); they are not yet tested in game on VODKA.
 
 **Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); [VISE](https://github.com/letilav0/VISE/releases/latest) for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **VODKA and Tequila (experimental native version 0.8.1, Classic version 0.7.2) have been tested in game**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. **Which versions?** The latest of each: the installer doesn't ask for a specific one. Tested in game, with VI Emotes 2.0.1 and game 1.0.2.1: Tequila 0.8.1 (native version) with VISE 1.2.0 and ViceHook 0.36.0, on December 28, 2026; VODKA with VISE 0.9.7 and ViceHook 0.29.2. The latest VISE and ViceHook have not been tried yet on VODKA or on Tequila Classic.
+
+### Manual install
+For players who use other mods and want to choose where each file goes. **Not for Tequila**: it also needs a separate game folder, so use **Installer.cmd** there.
+
+Install ViceHook, VISE and VI Emotes first, then close the game. **Back up your `mods` and `scripts` folders.** Then open `Robot-VI\fichiers\jeu` in the extracted zip:
+
+| Copy the contents of | Into | What it adds |
+| --- | --- | --- |
+| `personnage\mods` | the `mods` folder that contains `ViceHook.dll` | the robot |
+| `pouvoirs\mods` | the `mods` folder next to your build's exe (often the same one) | lasers and effects |
+| `pouvoirs\scripts` | the `scripts` folder next to the exe | powers, HUD and sounds |
+| `animations\scripts` | the same `scripts` folder | flight, combat and garage animations |
+
+Nothing goes into `plugins`. The `tequila` folder is only for Tequila.
+
+Then add these lines at the end of `mods\VicePeds.ini` (create the file if it doesn't exist; if it already has a `[quick]` section, edit that one):
+```ini
+[quick]
+key=46
+character=Robot
+save_every=60
+```
+
+**With other mods:**
+- `VicePeds.asi`, `vicerpf_mods.dll` and `CustomCharacters.dll` may already be in your `mods` folder. The robot needs the versions from the zip: back up yours before replacing them.
+- Your other characters in `mods\Custom Characters` can stay.
+- Another mod that also replaces the game's outfit list can stop the robot from loading.
+- **Robot not showing?** Check `mods\Custom Characters\loader\log.txt`. If it says the game folder wasn't found, write that folder's path (the one that contains `common.rpf`) in a file named `game.txt` in the same `loader` folder.
+
+**Manual removal** (Desinstaller.cmd doesn't know about files you copied yourself):
+1. Delete `mods\Custom Characters\Robot.character`, then start the game once and close it: this takes the robot out of the archives.
+2. Delete the `scripts\voltage_sons` folder and the files starting with `voltage_` in `mods\stream\addon`, `scripts`, `scripts\lib` and `scripts\vi_emotes\poses`.
+3. Put back your copies of the three files in `mods`, and remove the `[quick]` lines.
 
 **Tequila: robot not showing ("The game refused Robot") or crash at startup?** Get the latest Robot-VI.zip. Open the Tequila launcher once, choose your game and leave **Experimental: Native PC renderer** off (Classic, recommended); close the game **and** the launcher, run **Installer.cmd**, choose Tequila, then start Tequila as usual. The installer creates a `...-tequila-robot` folder next to your game and points Tequila to it. It is made almost entirely of hard links, so it looks huge but only takes a few dozen MB; your original game is not changed. Keep that folder. In the mod list, CustomCharacters off and xinputuap on is normal. The game must be on an NTFS drive. Run **Installer.cmd** again after a game update or after adding another character. **Desinstaller.cmd** undoes everything.
 The native version works too with **VISE 1.1.0 or newer** (tested with 1.2.0), but Windows Defender may block `native\tequila.exe`, which Tequila builds on your PC ([reported to Tequila](https://github.com/recompdev/tequila/issues/117), not caused by this mod). Don't turn your antivirus off for it: stay on Classic until they fix it.
