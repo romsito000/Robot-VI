@@ -2,6 +2,12 @@
 
 Jouez en robot dans votre jeu sur PC, avec une seule touche. *(English below.)*
 
+## Nouveautés de la version 1.3
+- **Votre langue.** Les textes à l'écran suivent la langue de votre jeu : français, anglais, espagnol, allemand, italien ou portugais (anglais pour les autres). Pour en forcer une, changez la ligne `CHOIX` en haut de `scripts/lib/voltage_langue.luau`.
+- **Corrigé :** la scène du garage pouvait partir sans caméra ni son après un vol, et l'affichage du casque pouvait rester à l'écran une fois redevenu votre personnage.
+
+Les traductions n'ont été vérifiées que hors du jeu : si un texte s'affiche dans la mauvaise langue, signalez-le dans les Issues.
+
 ## Nouveautés de la version 1.2
 - **Le combat.** À pied, le robot fonce sur l'ennemi et enchaîne cinq coups : poing propulsé, tir de paume, genou, coup de pied retourné, puis il l'emporte en l'air et l'écrase au sol.
 - **L'affichage du casque.** Vie, énergie et pouvoir choisi dans un réacteur en bas à droite, vitesse et altitude en vol, viseur et cibles, compteur de coups.
@@ -101,6 +107,8 @@ Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est p
 
 # English
 Play as the robot in your game on PC, one key away.
+
+**New in 1.3:** on-screen texts now follow your game's language: English, French, Spanish, German, Italian or Portuguese (English for any other). To force one, edit the `CHOIX` line at the top of `scripts/lib/voltage_langue.luau`. Fixed: the garage scene could start without camera or sound after a flight, and the helmet display could stay on screen after changing back. The translations were only checked outside the game: if a text shows in the wrong language, please open an issue.
 
 **New in 1.2:** close combat (the robot rushes the enemy and chains five hits, ending with a lift and a ground slam) · helmet-style HUD (health, energy, power, speed, altitude, targets, hit counter) · new flight poses (straight body that banks as one, steady legs, palms pushing backward with the fingers pointing outward) · closer and wider camera at turbo for a real sense of speed · flames easier to see in daylight. **Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again; your keys are kept. These additions were played on Tequila (native version); they are not yet tested in game on VODKA.
 
