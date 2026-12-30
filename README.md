@@ -2,11 +2,19 @@
 
 Jouez en robot dans votre jeu sur PC, avec une seule touche. *(English below.)*
 
-## Nouveautés de la version 1.3
-- **Votre langue.** Les textes à l'écran suivent la langue de votre jeu : français, anglais, espagnol, allemand, italien ou portugais (anglais pour les autres). Pour en forcer une, changez la ligne `CHOIX` en haut de `scripts/lib/voltage_langue.luau`.
-- **Corrigé :** la scène du garage pouvait partir sans caméra ni son après un vol, et l'affichage du casque pouvait rester à l'écran une fois redevenu votre personnage.
+## Nouveautés de la version 1.4
+- **Une armure refaite.** Peinture rouge et or lisse comme une carrosserie, images plus nettes, plus de taches noires. Le réacteur du torse s'allume dans son propre cercle.
+- **Des flammes blanc-bleu** aux mains et aux pieds, avec l'effet de roquette du jeu.
+- **Un nouveau vol.** Le turbo pousse en deux temps, puis passe le mur du son en altitude ou au-dessus de l'eau. La caméra reste derrière le robot, et il ralentit tout seul près de la ville pour que le décor ait le temps de se charger. En vol sur place, le corps bouge un peu : il a l'air vivant.
+- **Marcher en visant.** Le robot avance, recule et va de côté pendant qu'il tire au laser.
+- **Porter une voiture partout.** Marchez avec, envolez-vous avec, et lancez-la en plein vol.
+- **Une nouvelle roue des pouvoirs**, avec l'aide des touches.
+- **Des jambes plus droites**, en marche comme en vol, et des bruits de pas et de moteurs moins forts.
+- **Les textes à l'écran sont en anglais** pour tout le monde. La vue casque et le choix des flammes sont retirés.
 
-Les traductions n'ont été vérifiées que hors du jeu : si un texte s'affiche dans la mauvaise langue, signalez-le dans les Issues.
+**Vous avez déjà le mod ?** Téléchargez le nouveau zip, fermez le jeu et relancez **Installer.cmd** par-dessus. Vos touches sont gardées.
+
+Cette version a été jouée sur Tequila (version native). Elle n'a pas encore été essayée en jeu sur VODKA ni sur les autres builds : dites-nous dans les [Issues](https://github.com/romsito000/Robot-VI/issues) comment ça se passe chez vous. Les flammes bleues remplacent trois images du jeu : les réacteurs des avions et les roquettes deviennent bleus aussi.
 
 ## Nouveautés de la version 1.2
 - **Le combat.** À pied, le robot fonce sur l'ennemi et enchaîne cinq coups : poing propulsé, tir de paume, genou, coup de pied retourné, puis il l'emporte en l'air et l'écrase au sol.
@@ -14,10 +22,6 @@ Les traductions n'ont été vérifiées que hors du jeu : si un texte s'affiche 
 - **Le vol.** Le corps reste droit et penche d'un seul bloc dans les virages, les jambes ne bougent plus toutes seules, les paumes poussent vers l'arrière avec les doigts vers l'extérieur.
 - **La caméra.** Au turbo, elle se rapproche et l'image s'élargit : on sent beaucoup mieux la vitesse.
 - **Les flammes** se voient mieux en plein jour.
-
-**Vous avez déjà le mod ?** Téléchargez le nouveau zip, fermez le jeu et relancez **Installer.cmd** par-dessus. Vos touches sont gardées.
-
-Ces nouveautés ont été jouées sur Tequila (version native). Sur VODKA, elles sont installées mais pas encore testées en jeu.
 
 ## Installer
 **Avant de commencer**, il vous faut :
@@ -37,15 +41,15 @@ Ces nouveautés ont été jouées sur Tequila (version native). Sur VODKA, elles
 
 | Build | État |
 | --- | --- |
-| **VODKA** | testée en jeu |
-| **Tequila**, version native (expérimentale) 0.8.1 et version Classic 0.7.2 | testée en jeu ; lisez [la partie Tequila](#tequila) |
+| **VODKA** | testée en jeu avec une version plus ancienne du mod, pas encore avec la 1.4 |
+| **Tequila**, version native 1.0 et version Classic 0.7.2 | testée en jeu (la 1.4 seulement sur la version native) ; lisez [la partie Tequila](#tequila) |
 | vodka-rdna, VODKA Continued, larp (LarpCity, CNF), larp-amd, larp-more-better (LMB), Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS | reconnues par l'installateur, **pas testées en jeu** : le robot peut ne pas marcher |
 | Une autre build | acceptée si ViceHook est dans son dossier `mods` ; pas testée |
 
 Si ça ne marche pas sur votre build, **Desinstaller.cmd** remet tout comme avant.
 
 **Quelles versions prendre ?** Les dernières de chaque : l'installateur n'exige pas de version précise. Testées en jeu, avec VI Emotes 2.0.1 et le jeu 1.0.2.1 :
-- **Tequila 0.8.1 (version native)** avec **VISE 1.2.0** et **ViceHook 0.36.0**, le 28 décembre 2026 ;
+- **Tequila 1.0 (version native)** avec **VISE 1.2.0** et **ViceHook 0.36.0**, le 30 décembre 2026 ;
 - **VODKA** avec VISE 0.9.7 et ViceHook 0.29.2. Les dernières versions de VISE et de ViceHook n'ont pas encore été essayées sur VODKA, ni sur Tequila Classic.
 
 ## Installer à la main
@@ -58,9 +62,10 @@ Installez d'abord ViceHook, VISE et VI Emotes, puis fermez le jeu. **Gardez une 
 | `personnage\mods` | le dossier `mods` qui contient `ViceHook.dll` | le robot |
 | `pouvoirs\mods` | le dossier `mods` à côté de l'exe de votre build (souvent le même) | les lasers et les effets |
 | `pouvoirs\scripts` | le dossier `scripts` à côté de l'exe | les pouvoirs, l'affichage et les sons |
-| `animations\scripts` | le même dossier `scripts` | les animations de vol, de combat et du garage |
+| `animations\scripts` | le même dossier `scripts` | les animations de vol, de marche, de combat et du garage |
+| `flammes\mods` | le dossier `mods` à côté de l'exe | les flammes bleues (sans lui, elles sont violettes) |
 
-Rien ne va dans `plugins`. Le dossier `tequila` ne sert que pour Tequila.
+Rien ne va dans `plugins`. Les dossiers `tequila` et `flammes-tequila` ne servent que pour Tequila.
 
 Ajoutez ensuite ces lignes à la fin de `mods\VicePeds.ini` (créez le fichier s'il n'existe pas ; s'il a déjà une partie `[quick]`, changez-la) :
 ```ini
@@ -78,7 +83,7 @@ save_every=60
 
 **Retirer à la main** (Desinstaller.cmd ne connaît pas une copie faite à la main) :
 1. Supprimez `mods\Custom Characters\Robot.character`, puis lancez le jeu une fois et fermez-le : le robot sort des archives.
-2. Supprimez le dossier `scripts\voltage_sons` et les fichiers qui commencent par `voltage_` dans `mods\stream\addon`, `scripts`, `scripts\lib` et `scripts\vi_emotes\poses`.
+2. Supprimez le dossier `scripts\voltage_sons` et les fichiers qui commencent par `voltage_` dans `mods\stream\addon`, `scripts`, `scripts\lib` et `scripts\vi_emotes\poses`, et les trois fichiers `robot_...dgtex` de `mods\textures`.
 3. Remettez vos copies des trois fichiers du dossier `mods`, et enlevez les lignes `[quick]`.
 
 ## Tequila
@@ -97,6 +102,8 @@ L'installateur s'occupe du reste :
 
 Le jeu doit être sur un disque NTFS (le cas habituel sous Windows). Si vous mettez à jour le jeu, ou si vous ajoutez un autre personnage, relancez **Installer.cmd**. **Desinstaller.cmd** retire tout et redonne à Tequila votre dossier d'origine.
 
+**Les flammes sont violettes ?** Une mise à jour de Tequila peut vider son dossier `native` : relancez **Installer.cmd**.
+
 <details><summary>Pourquoi ? (pour les curieux)</summary>
 
 Tequila charge les mods après le jeu, sauf quelques noms réservés : `vicerpf_mods.dll` arrive trop tard pour ajouter le robot. Sous le nom `xinputuap.dll`, il arrive à temps, mais Tequila lit aussi `common.rpf` directement dans le dossier du jeu : il cherche alors dans l'archive d'origine des données qui ne sont que dans la nouvelle, et plante (`source range past EOF`, `0x80000003`). Avec un dossier du jeu qui contient déjà les archives refaites, les deux lisent la même chose. `CustomCharacters.dll` est mis de côté, car il prendrait ces archives pour celles d'un autre mod et retirerait le robot.
@@ -108,21 +115,20 @@ Tequila charge les mods après le jeu, sauf quelques noms réservés : `vicerpf_
 | **Suppr (Del)** | | devenir le robot, ou redevenir son personnage (à pied, au sol) ; si le jeu sauvegarde, le changement se fait juste après |
 | **P** | R3 + croix droite | activer les pouvoirs (quand vous êtes le robot) |
 | **H** | R3 + croix bas | voler ; à l'atterrissage, une arrivée différente à chaque fois |
-| **Clic droit**, puis **clic gauche** | L2, puis R2 | viser, puis tirer le laser |
+| **Clic droit**, puis **clic gauche** | L2, puis R2 | viser, puis tirer le laser ; on peut marcher en même temps |
 | **Tab** maintenu, puis **1 à 6** | L1 maintenu, puis stick droit | choisir un pouvoir |
 | **C** en visant | L2 + L1 | utiliser le pouvoir choisi |
 | **T** en visant | L2 + R1 | missiles |
 | **Clic gauche**, à pied, sans viser | X / carré | se battre : le robot fonce sur l'ennemi devant soi et le frappe ; appuyez encore à chaque coup pour enchaîner les cinq, jusqu'à l'écrasement. Devant une voiture : un coup de poing surpuissant qui l'envoie en vol |
-| **G** | R3 + R1 | attraper une voiture ou une personne devant soi ; encore une fois : poser, lâcher |
-| **Clic gauche**, en portant une voiture | R2 | la lancer |
+| **G** | R3 + R1 | attraper une voiture ou une personne devant soi ; encore une fois : poser, lâcher. Avec une voiture, on peut marcher, et s'envoler avec **H** (R3 + croix bas) |
+| **Clic gauche**, en portant une voiture | R2 | la lancer, à pied ou en vol |
 | **Espace** / **Ctrl**, en vol | A / B | monter / descendre |
-| **Maj**, en vol | R1 | turbo ; dans un hélico, ou dans un avion en tenant aussi le tir (clic gauche / R2) : on passe à travers et il explose ; très bas : l'eau gicle et les passants sont renversés |
+| **Maj**, en vol | R1 | turbo : tenu en altitude ou au-dessus de l'eau, il passe le mur du son ; dans un hélico, ou dans un avion en tenant aussi le tir (clic gauche / R2) : on passe à travers et il explose ; très bas : l'eau gicle et les passants sont renversés |
 | **Deux fois à gauche ou à droite**, en vol | deux coups de stick gauche | esquive sur le côté |
 | **G** en vol, un avion devant soi | R3 + R1 | le robot y vole tout seul et s'accroche à son dos (le toucher en vol suffit aussi) ; Espace / A : sauter ; Maj / R1 : sauter et le faire exploser |
-| **N** | R3 + croix haut | vue casque |
 | **J** | R3 + L1 | lumière des lasers : normale, puissante ou douce (douce : rayon plus fin) |
 | **Ctrl + P**, à pied, à l'arrêt | R3 + L3 | la scène du garage : 22 secondes de cinéma avec le son ; bouger ou refaire la touche l'arrête |
-| **F** / **M**, en vol | R3 + Y / R3 + X | forme des flammes / volume des sons |
+| **M**, en vol | R3 + X | volume des sons |
 
 **Changer les touches du clavier :** ouvrez `scripts/lib/voltage_touches.luau` (dans le dossier de votre build) avec le Bloc-notes, changez la lettre et enregistrez. Vos touches sont gardées quand vous mettez le mod à jour.
 
@@ -141,11 +147,23 @@ Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est p
 # English
 Play as the robot in your game on PC, one key away.
 
-**New in 1.3:** on-screen texts now follow your game's language: English, French, Spanish, German, Italian or Portuguese (English for any other). To force one, edit the `CHOIX` line at the top of `scripts/lib/voltage_langue.luau`. Fixed: the garage scene could start without camera or sound after a flight, and the helmet display could stay on screen after changing back. The translations were only checked outside the game: if a text shows in the wrong language, please open an issue.
+**New in 1.4:**
+- **Rebuilt armor.** Red and gold paint as smooth as a car body, sharper textures, no more black patches. The chest reactor lights up inside its own ring.
+- **Blue-white flames** on the hands and feet, using the game's own rocket effect.
+- **New flight.** Turbo kicks in two stages, then breaks the sound barrier high up or over water. The camera stays behind the robot, and it slows down by itself near the city so the scenery has time to load. The hover looks alive.
+- **Walk while aiming.** Move in any direction while firing the laser.
+- **Carry a car anywhere.** Walk with it, take off with it, and throw it in mid-air.
+- **New power wheel** with key hints.
+- **Straighter legs** when walking and flying, quieter footsteps and motors.
+- **On-screen texts are in English** for everyone. The helmet view and the flame choice are gone.
 
-**New in 1.2:** close combat (the robot rushes the enemy and chains five hits, ending with a lift and a ground slam) · helmet-style HUD (health, energy, power, speed, altitude, targets, hit counter) · new flight poses (straight body that banks as one, steady legs, palms pushing backward with the fingers pointing outward) · closer and wider camera at turbo for a real sense of speed · flames easier to see in daylight. **Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again; your keys are kept. These additions were played on Tequila (native version); they are not yet tested in game on VODKA.
+**Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again; your keys are kept.
 
-**Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); [VISE](https://github.com/letilav0/VISE/releases/latest) for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **VODKA and Tequila (experimental native version 0.8.1, Classic version 0.7.2) have been tested in game**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. **Which versions?** The latest of each: the installer doesn't ask for a specific one. Tested in game, with VI Emotes 2.0.1 and game 1.0.2.1: Tequila 0.8.1 (native version) with VISE 1.2.0 and ViceHook 0.36.0, on December 28, 2026; VODKA with VISE 0.9.7 and ViceHook 0.29.2. The latest VISE and ViceHook have not been tried yet on VODKA or on Tequila Classic.
+This version was played on Tequila (native version). It has not been tried in game yet on VODKA or other builds: tell us how it goes in the [Issues](https://github.com/romsito000/Robot-VI/issues). The blue flames replace three of the game's images, so plane afterburners and rockets turn blue too.
+
+**New in 1.2:** close combat (the robot rushes the enemy and chains five hits, ending with a lift and a ground slam) · helmet-style HUD (health, energy, power, speed, altitude, targets, hit counter) · new flight poses (straight body that banks as one, steady legs, palms pushing backward with the fingers pointing outward) · closer and wider camera at turbo for a real sense of speed · flames easier to see in daylight.
+
+**Install:** you need a build of your game (VODKA, Tequila, larp...) and [ViceHook](https://github.com/0x000NULL/vicehook/releases); [VISE](https://github.com/letilav0/VISE/releases/latest) for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It finds your builds and asks which one if there are several; if yours isn't found, drag its folder or `.exe` onto **Installer.cmd**. **Tequila (native version 1.0) has been tested in game with 1.4; VODKA and Tequila Classic 0.7.2 only with older versions of the mod**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. **Which versions?** The latest of each: the installer doesn't ask for a specific one. Tested in game, with VI Emotes 2.0.1 and game 1.0.2.1: Tequila 1.0 (native version) with VISE 1.2.0 and ViceHook 0.36.0, on December 30, 2026; VODKA with VISE 0.9.7 and ViceHook 0.29.2. The latest VISE and ViceHook have not been tried yet on VODKA or on Tequila Classic.
 
 ### Manual install
 For players who use other mods and want to choose where each file goes. **Not for Tequila**: it also needs a separate game folder, so use **Installer.cmd** there.
@@ -157,9 +175,10 @@ Install ViceHook, VISE and VI Emotes first, then close the game. **Back up your 
 | `personnage\mods` | the `mods` folder that contains `ViceHook.dll` | the robot |
 | `pouvoirs\mods` | the `mods` folder next to your build's exe (often the same one) | lasers and effects |
 | `pouvoirs\scripts` | the `scripts` folder next to the exe | powers, HUD and sounds |
-| `animations\scripts` | the same `scripts` folder | flight, combat and garage animations |
+| `animations\scripts` | the same `scripts` folder | flight, walking, combat and garage animations |
+| `flammes\mods` | the `mods` folder next to the exe | the blue flames (purple without it) |
 
-Nothing goes into `plugins`. The `tequila` folder is only for Tequila.
+Nothing goes into `plugins`. The `tequila` and `flammes-tequila` folders are only for Tequila.
 
 Then add these lines at the end of `mods\VicePeds.ini` (create the file if it doesn't exist; if it already has a `[quick]` section, edit that one):
 ```ini
@@ -177,14 +196,14 @@ save_every=60
 
 **Manual removal** (Desinstaller.cmd doesn't know about files you copied yourself):
 1. Delete `mods\Custom Characters\Robot.character`, then start the game once and close it: this takes the robot out of the archives.
-2. Delete the `scripts\voltage_sons` folder and the files starting with `voltage_` in `mods\stream\addon`, `scripts`, `scripts\lib` and `scripts\vi_emotes\poses`.
+2. Delete the `scripts\voltage_sons` folder and the files starting with `voltage_` in `mods\stream\addon`, `scripts`, `scripts\lib` and `scripts\vi_emotes\poses`, and the three `robot_...dgtex` files in `mods\textures`.
 3. Put back your copies of the three files in `mods`, and remove the `[quick]` lines.
 
-**Tequila: robot not showing ("The game refused Robot") or crash at startup?** Get the latest Robot-VI.zip. Open the Tequila launcher once, choose your game and leave **Experimental: Native PC renderer** off (Classic, recommended); close the game **and** the launcher, run **Installer.cmd**, choose Tequila, then start Tequila as usual. The installer creates a `...-tequila-robot` folder next to your game and points Tequila to it. It is made almost entirely of hard links, so it looks huge but only takes a few dozen MB; your original game is not changed. Keep that folder. In the mod list, CustomCharacters off and xinputuap on is normal. The game must be on an NTFS drive. Run **Installer.cmd** again after a game update or after adding another character. **Desinstaller.cmd** undoes everything.
+**Tequila: robot not showing ("The game refused Robot") or crash at startup?** Get the latest Robot-VI.zip. Open the Tequila launcher once, choose your game and leave **Experimental: Native PC renderer** off (Classic, recommended); close the game **and** the launcher, run **Installer.cmd**, choose Tequila, then start Tequila as usual. The installer creates a `...-tequila-robot` folder next to your game and points Tequila to it. It is made almost entirely of hard links, so it looks huge but only takes a few dozen MB; your original game is not changed. Keep that folder. In the mod list, CustomCharacters off and xinputuap on is normal. The game must be on an NTFS drive. Run **Installer.cmd** again after a game update or after adding another character. **Desinstaller.cmd** undoes everything. **Purple flames?** A Tequila update can empty its `native` folder: run **Installer.cmd** again.
 The native version works too with **VISE 1.1.0 or newer** (tested with 1.2.0), but Windows Defender may block `native\tequila.exe`, which Tequila builds on your PC ([reported to Tequila](https://github.com/recompdev/tequila/issues/117), not caused by this mod). Don't turn your antivirus off for it: stay on Classic until they fix it.
 **Two robots, or your own character next to the robot?** On the native version, VISE can load the robot a second time. Get the latest Robot-VI.zip, close the game and the launcher, and run **Installer.cmd** again. It adds a small file in `packages\robot-vi-une-seule-fois`: keep it. The "declared native file is missing; skipped" line about it in `vise.log` is normal.
 
-**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): fight (keep pressing to chain the five hits), or punch a car away · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane · **left click** / R2: throw the car · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo · **left or right twice** in flight: dodge · **N** / R3 + D-pad up: helmet view · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **F** / R3 + Y: flame style, **M** / R3 + X: volume.
+**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser (you can walk while firing) · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): fight (keep pressing to chain the five hits), or punch a car away · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane; with a car you can walk, or take off with **H** · **left click** / R2: throw the car, on foot or in flight · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo (hold it high up or over water to break the sound barrier) · **left or right twice** in flight: dodge · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **M** / R3 + X: volume.
 
 **Change the keyboard keys:** edit `scripts/lib/voltage_touches.luau` in your build's folder and save. Updates keep your keys.
 
