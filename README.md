@@ -2,6 +2,20 @@
 
 Jouez en robot dans votre jeu sur PC, avec une seule touche. **[English guide below](#english)** · **[Install by hand / Installer à la main](MANUAL-INSTALL.md)**
 
+## Nouveautés de la version 1.5
+**La scène du premier vol.** 3 min 25 de cinéma dans le jeu : l'armure se réveille dans un garage sous la tour, traverse la ville, tombe, se rattrape au-dessus d'une rue et se pose sur la terrasse. De jour comme de nuit, avec sa musique.
+- **Pour la lancer :** en robot, au sol, pouvoirs activés, **Ctrl + O** (manette : R3 + Y). La même touche l'arrête.
+- **Il faut aussi [Tower VI](https://github.com/romsito000/Tower-VI/releases/latest) 1.3 ou plus récent** : le garage et la terrasse sont dedans. Sans lui, tout le reste du mod marche, et Ctrl + O affiche juste un message.
+
+**Corrigé,** pour ceux chez qui le robot volait de travers, ou sans pouvoirs :
+- **Les animations de vol sont toujours installées**, même si vous ajoutez VI Emotes après.
+- **L'installateur prévient tout de suite** s'il manque VISE (pas de pouvoirs) ou VI Emotes (bras de travers en vol).
+- **En jeu, un message dit ce qui manque** : VI Emotes absent, ou **P** appuyé sans être le robot.
+- **L'affichage en vol est complet** (KM/H, ALTITUDE, les arcs) même quand VISE dessine dans sa fenêtre à part, avec la génération d'images par exemple.
+- **L'avertissement sur VISE 1.2.1** (lasers invisibles sur Tequila) s'affiche vraiment : il ne marchait pas.
+
+**Vous avez déjà le mod ?** Prenez le nouveau zip, fermez le jeu et relancez **Installer.cmd** ; vos touches sont gardées.
+
 ## Nouveautés de la version 1.4.1
 Seule l'installation change, le robot est le même.
 - **« Il manque ViceHook » alors que vous l'avez : corrigé.** L'installateur le reconnaît, et le met au bon endroit s'il n'y est pas.
@@ -35,7 +49,7 @@ Cette version a été jouée sur Tequila (version native). Elle n'a pas encore �
 **Avant de commencer**, il vous faut :
 - une **build de votre jeu** (VODKA, Tequila, larp...) ;
 - **[VISE](https://github.com/letilav0/VISE/releases/latest) 1.2.2 ou plus récent**, pour les pouvoirs (vol, lasers, missiles) : prenez le fichier `VISE-Runner-Bundle-...-windows-x64.zip` ;
-- **[VI Emotes](https://github.com/skicarver522/VI-Emotes/releases)**, pour les animations de vol (à installer après VISE).
+- **[VI Emotes](https://github.com/skicarver522/VI-Emotes/releases)**, pour les animations de vol. **Sans lui, le robot vole avec les bras de travers.** À installer après VISE.
 
 [ViceHook](https://github.com/0x000NULL/vicehook) est obligatoire aussi, mais **vous n'avez rien à faire** : si vous l'avez, l'installateur garde le vôtre ; sinon il met l'officiel, qui est dans le zip.
 
@@ -58,7 +72,7 @@ Cette version a été jouée sur Tequila (version native). Elle n'a pas encore �
 Si ça ne marche pas sur votre build, **Desinstaller.cmd** remet tout comme avant.
 
 **Quelles versions prendre ?** Les dernières de chaque : l'installateur n'exige pas de version précise. Testées en jeu, avec VI Emotes 2.0.1 et le jeu 1.0.2.1 :
-- **Tequila 1.0 (version native)** avec **VISE 1.2.2** et **ViceHook 0.38.1**, le 30 décembre 2026 ;
+- **Tequila 1.0 (version native)** avec **VISE 1.2.2** et **1.2.5**, et **ViceHook 0.38.1**, les 30 et 31 décembre 2026. VISE 1.2.5 fait ramer certaines builds en remplissant `vise.log` ([signalé à VISE](https://github.com/letilav0/VISE/issues/736)) : si ça vous arrive, reprenez la 1.2.2 ;
 - **VODKA** avec VISE 0.9.7 et ViceHook 0.29.2. Les dernières versions de VISE et de ViceHook n'ont pas encore été essayées sur VODKA, ni sur Tequila Classic.
 
 ## Tequila
@@ -103,6 +117,7 @@ Tequila charge les mods après le jeu, sauf quelques noms réservés : `vicerpf_
 | **G** en vol, un avion devant soi | R3 + R1 | le robot y vole tout seul et s'accroche à son dos (le toucher en vol suffit aussi) ; Espace / A : sauter ; Maj / R1 : sauter et le faire exploser |
 | **J** | R3 + L1 | lumière des lasers : normale, puissante ou douce (douce : rayon plus fin) |
 | **Ctrl + P**, à pied, à l'arrêt | R3 + L3 | la scène du garage : 22 secondes de cinéma avec le son ; bouger ou refaire la touche l'arrête |
+| **Ctrl + O**, au sol, pouvoirs activés | R3 + Y | la scène du premier vol, 3 min 25 (il faut Tower VI 1.3) ; refaire la touche l'arrête |
 | **M**, en vol | R3 + X | volume des sons |
 
 **Changer les touches du clavier :** ouvrez `scripts/lib/voltage_touches.luau` (dans le dossier de votre build) avec le Bloc-notes, changez la lettre et enregistrez. Vos touches sont gardées quand vous mettez le mod à jour.
@@ -121,6 +136,17 @@ Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est p
 
 # English
 Play as the robot in your game on PC, one key away. **[Install by hand](MANUAL-INSTALL.md)**
+
+**New in 1.5: the first flight scene.** 3 min 25 s of cinema inside the game: the armor wakes up in a garage under the tower, crosses the city, falls, catches itself above a street and lands on the terrace. By day or by night, with its own music.
+- **To start it:** as the robot, on the ground, powers on, press **Ctrl + O** (pad: R3 + Y). The same key stops it.
+- **You also need [Tower VI](https://github.com/romsito000/Tower-VI/releases/latest) 1.3 or newer**: the garage and the terrace are in it. Without it the rest of the mod works, and Ctrl + O only shows a message.
+
+**Fixed in 1.5**, for players whose robot flew in odd positions or had no powers:
+- **The flying animations are always installed**, even if you add VI Emotes later.
+- **The installer warns you right away** if VISE is missing (no powers) or VI Emotes is missing (odd arms in flight).
+- **An in-game message tells you what is missing:** no VI Emotes, or **P** pressed without being the robot.
+- **The flight display is complete** (KM/H, ALTITUDE, the arcs) even when VISE draws in its separate window, for example with frame generation.
+- **The VISE 1.2.1 warning** (invisible lasers on Tequila) now really shows up: it did not work.
 
 **New in 1.4.1** (only the installation changes, the robot is the same):
 - **"ViceHook is missing" when you have it: fixed.** The installer recognises it, and puts it in the right place if it is not there.
@@ -145,13 +171,13 @@ This version was played on Tequila (native version). It has not been tried in ga
 
 **New in 1.2:** close combat (the robot rushes the enemy and chains five hits, ending with a lift and a ground slam) · helmet-style HUD (health, energy, power, speed, altitude, targets, hit counter) · new flight poses (straight body that banks as one, steady legs, palms pushing backward with the fingers pointing outward) · closer and wider camera at turbo for a real sense of speed · flames easier to see in daylight.
 
-**Install:** you need a build of your game (VODKA, Tequila, larp...); [VISE](https://github.com/letilav0/VISE/releases/latest) **1.2.2 or newer** for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations. [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It shows the builds it found: choose the one you play on. If yours isn't there, click **Other folder...** or drag its folder or `.exe` onto **Installer.cmd**. [ViceHook](https://github.com/0x000NULL/vicehook) is required too, but **you have nothing to do**: the installer keeps yours, or adds the official one from the zip. **Tequila (native version 1.0) has been tested in game with 1.4; VODKA and Tequila Classic 0.7.2 only with older versions of the mod**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. **Which versions?** The latest of each: the installer doesn't ask for a specific one. Tested in game, with VI Emotes 2.0.1 and game 1.0.2.1: Tequila 1.0 (native version) with VISE 1.2.2 and ViceHook 0.38.1, on December 30, 2026; VODKA with VISE 0.9.7 and ViceHook 0.29.2. The latest VISE and ViceHook have not been tried yet on VODKA or on Tequila Classic.
+**Install:** you need a build of your game (VODKA, Tequila, larp...); [VISE](https://github.com/letilav0/VISE/releases/latest) **1.2.2 or newer** for the powers, then [VI Emotes](https://github.com/skicarver522/VI-Emotes/releases) for the flying animations (**without it the robot flies with odd arms**). [Download Robot-VI.zip](https://github.com/romsito000/Robot-VI/raw/main/Robot-VI.zip), extract it, close the game, run **Installer.cmd**. It shows the builds it found: choose the one you play on. If yours isn't there, click **Other folder...** or drag its folder or `.exe` onto **Installer.cmd**. [ViceHook](https://github.com/0x000NULL/vicehook) is required too, but **you have nothing to do**: the installer keeps yours, or adds the official one from the zip. **Tequila (native version 1.0) has been tested in game with 1.4; VODKA and Tequila Classic 0.7.2 only with older versions of the mod**; the other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. **Which versions?** The latest of each: the installer doesn't ask for a specific one. Tested in game, with VI Emotes 2.0.1 and game 1.0.2.1: Tequila 1.0 (native version) with VISE 1.2.2 and 1.2.5, and ViceHook 0.38.1, on December 30 and 31, 2026 (VISE 1.2.5 slows some builds down by flooding `vise.log`, [reported to VISE](https://github.com/letilav0/VISE/issues/736): if it happens to you, go back to 1.2.2); VODKA with VISE 0.9.7 and ViceHook 0.29.2. The latest VISE and ViceHook have not been tried yet on VODKA or on Tequila Classic.
 
 **Tequila: robot not showing ("The game refused Robot") or crash at startup?** Get the latest Robot-VI.zip. Open the Tequila launcher once, choose your game and leave **Experimental: Native PC renderer** off (Classic, recommended); close the game **and** the launcher, run **Installer.cmd**, choose Tequila, then start Tequila as usual. The installer creates a `...-tequila-robot` folder next to your game and points Tequila to it. It is made almost entirely of hard links, so it looks huge but only takes a few dozen MB; your original game is not changed. Keep that folder. In the mod list, CustomCharacters off and xinputuap on is normal. The game must be on an NTFS drive. Run **Installer.cmd** again after a game update or after adding another character. **Desinstaller.cmd** undoes everything. **Purple flames?** A Tequila update can empty its `native` folder: run **Installer.cmd** again.
 The native version works too with **VISE 1.1.0 or newer** (but not 1.2.1: the beams can stay invisible), but Windows Defender may block `native\tequila.exe`, which Tequila builds on your PC ([reported to Tequila](https://github.com/recompdev/tequila/issues/117), not caused by this mod). Don't turn your antivirus off for it: stay on Classic until they fix it.
 **Two robots, or your own character next to the robot?** On the native version, VISE can load the robot a second time. Get the latest Robot-VI.zip, close the game and the launcher, and run **Installer.cmd** again. It adds a small file in `packages\robot-vi-une-seule-fois`: keep it. The "declared native file is missing; skipped" line about it in `vise.log` is normal.
 
-**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser (you can walk while firing) · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): fight (keep pressing to chain the five hits), or punch a car away · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane; with a car you can walk, or take off with **H** · **left click** / R2: throw the car, on foot or in flight · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo (hold it high up or over water to break the sound barrier) · **left or right twice** in flight: dodge · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · in flight **M** / R3 + X: volume.
+**Play (keyboard and mouse / pad):** **Del** turns you into the robot and back (on foot, on the ground) · **P** / R3 + D-pad right: powers on · **H** / R3 + D-pad down: fly, land · **right click then left click** / L2 then R2: aim, laser (you can walk while firing) · hold **Tab** then **1 to 6** / hold L1 + right stick: choose a power · aiming + **C** / L2 + L1: use it · aiming + **T** / L2 + R1: missiles · **left click** on foot / X (square): fight (keep pressing to chain the five hits), or punch a car away · **G** / R3 + R1: grab or put down a car or a person, in flight catch a plane; with a car you can walk, or take off with **H** · **left click** / R2: throw the car, on foot or in flight · **Space**, **Ctrl** / A, B: up, down · **Shift** / R1: turbo (hold it high up or over water to break the sound barrier) · **left or right twice** in flight: dodge · **J** / R3 + L1: laser brightness · **Ctrl + P** / R3 + L3: garage film scene · **Ctrl + O** / R3 + Y, on the ground with powers on: first flight scene (needs Tower VI 1.3) · in flight **M** / R3 + X: volume.
 
 **Change the keyboard keys:** edit `scripts/lib/voltage_touches.luau` in your build's folder and save. Updates keep your keys.
 
@@ -163,7 +189,7 @@ The game's saves happen by themselves once the robot stands still on the ground;
 - Personnage dans le jeu / character loading: a modified build of [VicePeds 1.0.6](https://github.com/FrosttysBots/VicePeds) (MIT). Changes: `sources/`.
 - [ViceHook](https://github.com/0x000NULL/vicehook) (MIT), [MinHook](https://github.com/TsudaKageyu/minhook). Licences: `licences/`.
 - Modèle 3D / 3D model: ["Iron Man"](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65) by [Grant Riley](https://sketchfab.com/grandriley), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modifié / changed: squelette, conversion pour le jeu, textures recalculées en 4K, peinture métallisée (rigged, converted, textures re-baked in 4K, metallic paint).
-- Bruit de marche et son de la scène du garage / walking sound and garage scene sound: fournis par l'auteur du mod / supplied by the mod's author.
+- Bruit de marche, son de la scène du garage et musique de la scène du premier vol / walking sound, garage scene sound and first flight music: fournis par l'auteur du mod / supplied by the mod's author.
 - Autres sons / other sounds: made for this mod, some from CC0 recordings: servomotors by [BigSoundBank](https://bigsoundbank.com/servomotor-1-45-1-s2907.html), [metal footsteps](https://opengameart.org/content/metal-footsteps-on-concrete) and [mech stomp](https://opengameart.org/content/mech-stomp-step-sound) from OpenGameArt.
 
 **Gratuit, interdit à la vente / Free, not for sale.**

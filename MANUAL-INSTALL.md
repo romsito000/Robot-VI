@@ -71,6 +71,9 @@ Tequila reads the game's archives before the mods, so the robot has to be in the
 On foot, press **Del**: you are the robot. Press **P** for the powers, then **H** to fly.
 
 ## If something is wrong
+- **You are the robot, but P does nothing:** the powers need VISE. Install VISE, then VI Emotes, then run **Installer.cmd** again (or do step 2 again).
+- **Odd arms in flight:** VI Emotes is missing or does not load. `plugins\vi-emotes-pose.asi` must be in your build's folder (in `native` too if VISE is there). Install it, then run **Installer.cmd** again.
+- **Ctrl + O says the scene needs Tower VI:** install [Tower VI](https://github.com/romsito000/Tower-VI/releases/latest) 1.3 or newer; an older tower is not enough.
 - **"ViceHook is missing", but you have it:** that was a bug of the older installers. Take the latest Robot-VI.zip.
 - **The robot does not show:** read `mods\Custom Characters\loader\log.txt`. If it did not find the game folder, check the path in `game.txt` (step 3).
 - **You are the robot and you can shoot, but you see no laser beams (Tequila, native version):** VISE 1.2.1 has a known problem there. Get VISE 1.2.2 or newer. If VISE came from the Tequila launcher, drop the VISE zip on the launcher's Mods page, then run **Installer.cmd** again. Still nothing? Open an [issue](https://github.com/romsito000/Robot-VI/issues) with your `vise.log`.
@@ -155,6 +158,9 @@ Tequila lit les archives du jeu avant les mods : le robot doit déjà y être. I
 À pied, appuyez sur **Suppr** : vous êtes le robot. **P** pour les pouvoirs, puis **H** pour voler.
 
 ## Si quelque chose ne va pas
+- **Vous êtes le robot, mais P ne fait rien :** les pouvoirs demandent VISE. Installez VISE, puis VI Emotes, puis relancez **Installer.cmd** (ou refaites l'étape 2).
+- **Bras de travers en vol :** VI Emotes manque ou ne se charge pas. `plugins\vi-emotes-pose.asi` doit être dans le dossier de votre build (et dans `native` si VISE y est). Installez-le, puis relancez **Installer.cmd**.
+- **Ctrl + O dit que la scène demande Tower VI :** installez [Tower VI](https://github.com/romsito000/Tower-VI/releases/latest) 1.3 ou plus récent ; une tour plus ancienne ne suffit pas.
 - **« Il manque ViceHook », alors que vous l'avez :** c'était un défaut des anciens installateurs. Prenez le dernier Robot-VI.zip.
 - **Le robot n'apparaît pas :** lisez `mods\Custom Characters\loader\log.txt`. S'il n'a pas trouvé le dossier du jeu, vérifiez le chemin écrit dans `game.txt` (étape 3).
 - **Vous êtes le robot, vous tirez, mais vous ne voyez pas les rayons (Tequila, version native) :** VISE 1.2.1 y a un problème connu. Prenez VISE 1.2.2 ou plus récent. Si VISE vient du launcher Tequila, glissez le zip de VISE dans la page Mods du launcher, puis relancez **Installer.cmd**. Toujours rien ? Ouvrez une [issue](https://github.com/romsito000/Robot-VI/issues) avec votre `vise.log`.
