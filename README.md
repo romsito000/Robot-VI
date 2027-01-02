@@ -2,27 +2,23 @@
 
 Jouez en robot dans votre jeu sur PC : sortez votre téléphone, appelez l'armure, entrez dedans. **[English guide below](#english)** · **[Install by hand / Installer à la main](MANUAL-INSTALL.md)**
 
-## Nouveautés de la version 1.6
-**Un seul mod à installer : [VISE](https://github.com/letilav0/VISE/releases/latest).** Le robot n'a plus besoin de **ViceHook** ni de **VI Emotes**. Si vous les avez pour d'autres mods, gardez-les : ils ne gênent pas.
-
-**L'armure vient à vous.**
-- **Pour la mettre :** à pied, sortez le téléphone du jeu et ouvrez l'appli **Armour**. L'armure tombe du ciel et s'ouvre ; approchez-vous, votre personnage entre dedans. Ça marche partout dans la ville, et les pouvoirs s'allument tout seuls.
-- **Pour en sortir :** au sol, tenez **Triangle / Y** (**F** au clavier) une demi-seconde. L'armure s'ouvre, vous en sortez, et elle s'envole.
-- Sous un toit, ou s'il n'y a pas assez de place, l'armure se met ou s'enlève directement.
-
-**Nos propres animations.** Le vol, le combat, la marche et toutes les scènes sont les mêmes qu'avant, mais c'est le mod qui les joue lui-même.
+## Nouveautés de la version 1.7
+**L'armure s'ouvre et se referme en gros blocs.** Le torse, le casque, les bras et les jambes s'ouvrent comme des portes, avec la mécanique à l'intérieur. Votre personnage entre, les blocs se referment sur lui, on voit encore son visage un instant, puis le masque se ferme.
 
 **Et aussi :**
-- viser ne déclenche plus « Narguer » sur les passants ;
-- l'armure fait moins de bruit ;
-- le robot ne tremble plus à l'écran quand il vole vite ;
-- quand le jeu sauvegarde tout seul, il enregistre toujours votre vrai personnage ;
-- la touche **Suppr** ne sert plus.
+- entrer dans l'armure et en sortir est plus fluide ;
+- l'armure qui arrive a le même métal brillant que celle que vous portez ;
+- un léger bruit de mécanisme l'accompagne quand elle s'ouvre et se referme.
 
-**Vous avez déjà le mod ?** Prenez le nouveau zip, fermez le jeu et relancez **Installer.cmd**. Il retire lui-même ce qui ne sert plus, et vos touches sont gardées. **Si vous avez Tower VI, prenez aussi [la 1.4](https://github.com/romsito000/Tower-VI/releases/latest).**
+**Pour la mettre :** à pied, sortez le téléphone du jeu et ouvrez l'appli **Armour**. L'armure tombe du ciel et s'ouvre ; approchez-vous, ou tournez d'abord autour. **Pour en sortir :** au sol, tenez **Triangle / Y** (**F** au clavier) une demi-seconde. Sous un toit, ou s'il n'y a pas assez de place, elle se met ou s'enlève directement.
+
+**Un seul mod à installer : [VISE](https://github.com/letilav0/VISE/releases/latest).**
+
+**Vous avez déjà le mod ?** Prenez le nouveau zip, fermez le jeu et relancez **Installer.cmd**. Il retire lui-même ce qui ne sert plus, et vos touches sont gardées. **Si vous avez Tower VI, il vous faut [la 1.4](https://github.com/romsito000/Tower-VI/releases/latest) ou plus récente.**
 
 <details><summary>Les versions d'avant</summary>
 
+- **1.6** : plus besoin que de VISE (ni ViceHook, ni VI Emotes) ; l'armure s'appelle avec le téléphone et tombe du ciel ; nos propres animations ; le robot ne tremble plus en vol.
 - **1.5** : la scène du premier vol (**Ctrl + O**), 3 min 25 de cinéma dans le jeu, avec [Tower VI](https://github.com/romsito000/Tower-VI/releases/latest).
 - **1.4.1** : installateur en anglais aussi, prise en charge de VISE installé par le launcher Tequila, guide pour installer à la main.
 - **1.4** : armure refaite, flammes blanc-bleu, nouveau vol, marche en visant, voiture portée et lancée en vol, nouvelle roue des pouvoirs.
@@ -45,14 +41,14 @@ Jouez en robot dans votre jeu sur PC : sortez votre téléphone, appelez l'armur
 
 | Build | État |
 | --- | --- |
-| **Tequila**, version native 1.0 | la 1.6 y est testée en jeu ; lisez [la partie Tequila](#tequila) |
-| **VODKA**, **Tequila** Classic 0.7.2 | testées en jeu avec des versions plus anciennes du mod, pas encore avec la 1.6 |
+| **Tequila**, version native 1.0 | la 1.7 y est testée en jeu ; lisez [la partie Tequila](#tequila) |
+| **VODKA**, **Tequila** Classic 0.7.2 | testées en jeu avec des versions plus anciennes du mod, pas encore avec la 1.7 |
 | vodka-rdna, VODKA Continued, larp (LarpCity, CNF), larp-amd, larp-more-better (LMB), Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS | reconnues par l'installateur, **pas testées en jeu** : le robot peut ne pas marcher |
 | Une autre build | acceptée si VISE y est ; pas testée |
 
 Si ça ne marche pas sur votre build, **Desinstaller.cmd** retire le mod, et dites-le-nous dans les [Issues](https://github.com/romsito000/Robot-VI/issues).
 
-**Quelle version de VISE ?** Prenez la dernière. La 1.6 a été testée en jeu avec **VISE 1.3.0** et **1.2.5**, les 1er et 2 janvier 2027. Une version d'avant la 1.0 est trop ancienne : l'installateur vous le dit. Évitez la 1.2.1 sur Tequila : les lasers peuvent y rester invisibles.
+**Quelle version de VISE ?** Prenez la dernière. La 1.7 a été testée en jeu avec **VISE 1.3.0**, le 2 janvier 2027 (la 1.6 aussi avec la **1.2.5**). Une version d'avant la 1.0 est trop ancienne : l'installateur vous le dit. Évitez la 1.2.1 sur Tequila : les lasers peuvent y rester invisibles.
 
 Les flammes bleues remplacent trois images du jeu : les réacteurs des avions et les roquettes deviennent bleus aussi.
 
@@ -114,24 +110,19 @@ Fermez le jeu et double-cliquez sur **Desinstaller.cmd** (si votre build n'est p
 # English
 Play as the robot in your game on PC: take out your phone, call the armor, step in. **[Install by hand](MANUAL-INSTALL.md)**
 
-## New in 1.6
-**Only one mod to install: [VISE](https://github.com/letilav0/VISE/releases/latest).** The robot no longer needs **ViceHook** or **VI Emotes**. If you have them for other mods, keep them: they do no harm.
-
-**The armor comes to you.**
-- **To put it on:** on foot, take out the in-game phone and open the **Armour** app. The armor drops from the sky and opens; walk up to it and your character steps in. It works anywhere in the city, and the powers turn on by themselves.
-- **To get out:** on the ground, hold **Triangle / Y** (**F** on keyboard) for half a second. The armor opens, you step out, and it flies away.
-- Under a roof, or without enough room, the armor goes on or comes off directly.
-
-**Our own animations.** Flying, fighting, walking and every scene look the same as before, but the mod now plays them itself.
+## New in 1.7
+**The armor opens and closes in big blocks.** The chest, helmet, arms and legs swing open like doors, with the machinery inside. Your character steps in, the blocks close around him, you still see his face for a moment, then the mask shuts.
 
 **Also:**
-- aiming no longer makes your character taunt passers-by;
-- the armor is quieter;
-- the robot no longer shakes on screen when flying fast;
-- when the game saves by itself, it always saves your real character;
-- the **Del** key is no longer used.
+- getting in and out of the armor is smoother;
+- the armor that arrives has the same shiny metal as the one you wear;
+- a soft mechanical sound plays when it opens and closes.
 
-**Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again. It removes what is no longer needed, and your keys are kept. **If you have Tower VI, get [1.4](https://github.com/romsito000/Tower-VI/releases/latest) too.**
+**To put it on:** on foot, take out the in-game phone and open the **Armour** app. The armor drops from the sky and opens; walk up to it, or walk around it first. **To get out:** on the ground, hold **Triangle / Y** (**F** on keyboard) for half a second. Under a roof, or without enough room, it goes on or comes off directly.
+
+**Only one mod to install: [VISE](https://github.com/letilav0/VISE/releases/latest).**
+
+**Already have the mod?** Get the new zip, close the game and run **Installer.cmd** again. It removes what is no longer needed, and your keys are kept. **If you have Tower VI, you need [1.4](https://github.com/romsito000/Tower-VI/releases/latest) or newer.**
 
 ## Install
 **You need** a build of your game (VODKA, Tequila, larp...) with game version **1.0.2.1**, and **[VISE](https://github.com/letilav0/VISE/releases/latest)** (the `VISE-Runner-Bundle-...-windows-x64.zip` file).
@@ -142,9 +133,9 @@ Play as the robot in your game on PC: take out your phone, call the armor, step 
 4. Open the extracted folder and double-click **Installer.cmd**. It shows the builds it found: choose the one you play on. If yours isn't there, click **Other folder...** or drag its folder or `.exe` onto **Installer.cmd**.
 5. Start the game. On foot, take out your phone and open the **Armour** app. Once inside the armor, press **H** to fly.
 
-**Tested in game:** 1.6 on **Tequila 1.0 (native version)** with **VISE 1.3.0** and **1.2.5**, on January 1 and 2, 2027. VODKA and Tequila Classic 0.7.2 were only tested with older versions of the mod. The other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. Tell us how it goes in the [Issues](https://github.com/romsito000/Robot-VI/issues).
+**Tested in game:** 1.7 on **Tequila 1.0 (native version)** with **VISE 1.3.0**, on January 2, 2027. VODKA and Tequila Classic 0.7.2 were only tested with older versions of the mod. The other builds (vodka-rdna, VODKA Continued, larp, larp-amd, LMB, Nerr, VIctory, VIctory Bogdy, Darner, Korok, MiniXS) are recognised by the installer, but the robot may not work there. Tell us how it goes in the [Issues](https://github.com/romsito000/Robot-VI/issues).
 
-**Which VISE?** Take the latest one. 1.6 was tested in game with **1.3.0** and **1.2.5**. Versions before 1.0 are too old, and the installer tells you. Avoid 1.2.1 on Tequila: the laser beams can stay invisible.
+**Which VISE?** Take the latest one. 1.7 was tested in game with **1.3.0** (1.6 also with **1.2.5**). Versions before 1.0 are too old, and the installer tells you. Avoid 1.2.1 on Tequila: the laser beams can stay invisible.
 
 The blue flames replace three of the game's images, so plane afterburners and rockets turn blue too.
 
@@ -190,7 +181,7 @@ The blue flames replace three of the game's images, so plane afterburners and ro
 - Chargement du personnage / character loading: CustomCharacters and vicerpf, from [VicePeds 1.0.6](https://github.com/FrosttysBots/VicePeds) (MIT).
 - `voltage_heros.asi` : d'après / based on VicePeds and [ViceHook](https://github.com/0x000NULL/vicehook) (MIT), with [MinHook](https://github.com/TsudaKageyu/minhook). Licences: `licences/`.
 - Modèle 3D / 3D model: ["Iron Man"](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65) by [Grant Riley](https://sketchfab.com/grandriley), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modifié / changed: squelette, conversion pour le jeu, textures recalculées en 4K, peinture métallisée, découpe en plaques (rigged, converted, textures re-baked in 4K, metallic paint, cut into plates).
-- Bruit de marche, son de la scène du garage et musique de la scène du premier vol / walking sound, garage scene sound and first flight music: fournis par l'auteur du mod / supplied by the mod's author.
+- Bruit de marche, bruits de l'armure qui s'ouvre et se ferme, son de la scène du garage et musique de la scène du premier vol / walking sound, armor opening and closing sounds, garage scene sound and first flight music: fournis par l'auteur du mod / supplied by the mod's author.
 - Autres sons / other sounds: made for this mod, some from CC0 recordings: servomotors by [BigSoundBank](https://bigsoundbank.com/servomotor-1-45-1-s2907.html), [metal footsteps](https://opengameart.org/content/metal-footsteps-on-concrete) and [mech stomp](https://opengameart.org/content/mech-stomp-step-sound) from OpenGameArt.
 
 **Gratuit, interdit à la vente / Free, not for sale.**
